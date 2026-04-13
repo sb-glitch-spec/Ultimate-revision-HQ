@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Revision HQ">
+<meta name="theme-color" content="#06070f">
+<title>Revision HQ — Sami</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06070f;--s1:#0b0d1a;--s2:#101323;--s3:#161a2e;--s4:#1d2238;
+  --bd:#252a45;--bd2:#2e3558;--bd3:#3a4070;
+  --bio:#00e87a;--ch:#ff5a2e;--ec:#38c4fb;--ex:#b48eff;
+  --ok:#00e87a;--wn:#fbbf24;--no:#f87171;--go:#ffd700;
+  --tx:#dde3ff;--sub:#6b759e;--mut:#313759;
+  --H:'Syne',sans-serif;--B:'Inter',sans-serif;--M:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--B);font-size:15px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+#sp{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s}
+#sp.hide{opacity:0;pointer-events:none}
+.sp-t{font-family:var(--H);font-size:clamp(30px,8vw,58px);font-weight:800;letter-spacing:-.04em;text-align:center}
+.sp-t em{background:linear-gradient(135deg,var(--bio),var(--ec),var(--ex));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal}
+.sp-sub{color:var(--sub);font-size:13px;letter-spacing:.07em;text-align:center}
+.sp-bar{width:260px;height:2px;background:var(--s3);border-radius:99px;overflow:hidden}
+.sp-fill{height:100%;background:linear-gradient(90deg,var(--bio),var(--ch),var(--ec),var(--ex));animation:spl 2s ease forwards}
+@keyframes spl{from{width:0}to{width:100%}}
+.sp-verse{color:var(--sub);font-size:12px;font-style:italic;text-align:center;max-width:300px;opacity:.7}
+.hd{background:rgba(6,7,15,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:300;height:52px;padding:0 14px;display:flex;align-items:center;gap:10px}
+.hd-logo{font-family:var(--H);font-size:16px;font-weight:800;letter-spacing:-.03em}
+.hd-logo em{background:linear-gradient(135deg,var(--bio),var(--ec));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal}
+.hd-r{margin-left:auto;display:flex;align-items:center;gap:6px}
+.hd-streak{font-family:var(--M);font-size:11px;color:var(--go);padding:3px 8px;background:rgba(255,215,0,.07);border:1px solid rgba(255,215,0,.2);border-radius:6px}
+.hd-xp{font-family:var(--M);font-size:11px;color:var(--ex);padding:3px 8px;background:rgba(180,142,255,.07);border:1px solid rgba(180,142,255,.2);border-radius:6px}
+.ai-btn{background:linear-gradient(135deg,rgba(0,232,122,.12),rgba(56,196,251,.12));border:1px solid rgba(0,232,122,.3);color:var(--bio);font-size:12px;font-weight:700;font-family:var(--B);padding:5px 10px;border-radius:7px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.ai-btn:hover{background:linear-gradient(135deg,rgba(0,232,122,.2),rgba(56,196,251,.2))}
+.mnav{background:rgba(6,7,15,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);position:sticky;top:52px;z-index:299;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 12px}
+.mnav::-webkit-scrollbar{display:none}
+.nb{background:none;border:none;border-bottom:2px solid transparent;color:var(--sub);font-family:var(--B);font-size:13px;font-weight:500;padding:10px 11px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.nb:hover{color:var(--tx)}
+.nb.on.hm{color:var(--tx);border-bottom-color:var(--tx)}
+.nb.on.bio{color:var(--bio);border-bottom-color:var(--bio);font-weight:700}
+.nb.on.ch{color:var(--ch);border-bottom-color:var(--ch);font-weight:700}
+.nb.on.ec{color:var(--ec);border-bottom-color:var(--ec);font-weight:700}
+.nb.on.ex{color:var(--ex);border-bottom-color:var(--ex);font-weight:700}
+.pg{display:none;max-width:880px;margin:0 auto;padding:20px 14px 100px}
+.pg.on{display:block;animation:pgIn .22s ease}
+@keyframes pgIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.dash-title{font-family:var(--H);font-size:clamp(22px,5.5vw,34px);font-weight:800;letter-spacing:-.04em;margin-bottom:2px}
+.dash-title em{background:linear-gradient(135deg,var(--bio),var(--ec));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal}
+.hadith-box{background:linear-gradient(135deg,rgba(180,142,255,.06),rgba(56,196,251,.06));border:1px solid rgba(180,142,255,.15);border-radius:10px;padding:11px 14px;font-size:12px;color:var(--sub);font-style:italic;text-align:center;margin:12px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.stat{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:13px 8px;text-align:center}
+.stat-n{font-family:var(--H);font-size:26px;font-weight:800;line-height:1;margin-bottom:2px}
+.stat-l{font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:.07em}
+.subj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.sc{background:var(--s2);border:1.5px solid var(--bd);border-radius:14px;padding:16px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:-28px;right:-28px;width:80px;height:80px;border-radius:50%;opacity:.07;pointer-events:none}
+.sc:hover{transform:translateY(-2px)}
+.sc.bio{border-color:rgba(0,232,122,.15)}.sc.bio:hover{border-color:rgba(0,232,122,.5)}.sc.bio::before{background:var(--bio)}
+.sc.ch{border-color:rgba(255,90,46,.15)}.sc.ch:hover{border-color:rgba(255,90,46,.5)}.sc.ch::before{background:var(--ch)}
+.sc.ec{border-color:rgba(56,196,251,.15)}.sc.ec:hover{border-color:rgba(56,196,251,.5)}.sc.ec::before{background:var(--ec)}
+.sc.ex{border-color:rgba(180,142,255,.15)}.sc.ex:hover{border-color:rgba(180,142,255,.5)}.sc.ex::before{background:var(--ex)}
+.sc-i{font-size:24px;margin-bottom:7px}.sc-n{font-family:var(--H);font-size:14px;font-weight:800;margin-bottom:1px}
+.sc-b{font-family:var(--M);font-size:9px;color:var(--mut);letter-spacing:.07em;margin-bottom:9px}
+.sc-pb{height:3px;background:var(--s4);border-radius:99px;overflow:hidden;margin-bottom:3px}
+.sc-pf{height:100%;border-radius:99px;transition:width .9s}
+.bio .sc-pf{background:var(--bio)}.ch .sc-pf{background:var(--ch)}.ec .sc-pf{background:var(--ec)}.ex .sc-pf{background:var(--ex)}
+.sc-pt{font-family:var(--M);font-size:9px;color:var(--sub)}
+.cntdwn{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:18px}
+.cntdwn h3{font-family:var(--H);font-size:12px;color:var(--sub);margin-bottom:10px}
+.ex-row{display:flex;align-items:center;gap:8px;padding:7px 9px;background:var(--s3);border-radius:7px;border:1px solid var(--bd);margin-bottom:5px;font-size:12px}
+.ex-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.ex-name{flex:1;font-weight:600}.ex-date{font-family:var(--M);font-size:10px;color:var(--sub)}
+.ex-days{font-family:var(--M);font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;flex-shrink:0}
+.d-red{background:rgba(248,113,113,.1);color:var(--no)}.d-amb{background:rgba(251,191,36,.1);color:var(--wn)}.d-grn{background:rgba(0,232,122,.08);color:var(--ok)}
+.next-box{background:linear-gradient(135deg,rgba(0,232,122,.04),rgba(56,196,251,.04));border:1px solid rgba(0,232,122,.12);border-radius:12px;padding:16px;margin-bottom:18px}
+.next-box h3{font-family:var(--H);font-size:12px;color:var(--ok);margin-bottom:8px}
+.ni{display:flex;gap:7px;margin-bottom:6px;font-size:13px;color:#bcc4e0;align-items:flex-start}
+.nn{width:19px;height:19px;border-radius:5px;background:rgba(0,232,122,.1);border:1px solid rgba(0,232,122,.2);color:var(--ok);font-family:var(--M);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.db{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.db h3{font-family:var(--H);font-size:12px;color:var(--sub);margin-bottom:8px}
+.di{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:12px;color:#b0bcd8}
+.di:last-child{border:none}.di-n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.di-b{font-family:var(--M);font-size:9px;padding:2px 5px;border-radius:3px;flex-shrink:0;font-weight:700}
+.bbio{background:rgba(0,232,122,.1);color:var(--bio)}.bch{background:rgba(255,90,46,.1);color:var(--ch)}.bec{background:rgba(56,196,251,.1);color:var(--ec)}.bex{background:rgba(180,142,255,.1);color:var(--ex)}
+.di-pct{font-family:var(--M);font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;flex-shrink:0}
+.pct-r{background:rgba(248,113,113,.1);color:var(--no)}.pct-g{background:rgba(0,232,122,.08);color:var(--ok)}
+.empty-msg{text-align:center;padding:20px;color:var(--mut);font-size:12px}
+.sh{font-family:var(--H);font-size:15px;font-weight:700;margin-bottom:11px}
+.hero{background:var(--s2);border:1px solid var(--bd);border-radius:13px;padding:16px;margin-bottom:14px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.hero-i{font-size:32px}.hero-inf{flex:1;min-width:120px}
+.hero-inf h2{font-family:var(--H);font-size:18px;font-weight:800;margin-bottom:1px}
+.hero-inf p{color:var(--sub);font-size:11px}.hero-pb{min-width:120px}
+.hpbt{height:4px;background:var(--s4);border-radius:99px;overflow:hidden;margin-bottom:3px}
+.hpbf{height:100%;border-radius:99px;transition:width .8s}
+.hpbl{font-family:var(--M);font-size:9px;color:var(--sub)}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}
+.stb{background:var(--s2);border:1.5px solid var(--bd);color:var(--sub);font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;cursor:pointer;font-family:var(--B);transition:all .15s;white-space:nowrap}
+.stb:hover{color:var(--tx);border-color:var(--bd3)}.stb.on{background:var(--s3);border-color:var(--bd3);color:var(--tx)}
+.sec-hd{font-family:var(--M);font-size:9px;color:var(--sub);text-transform:uppercase;letter-spacing:.1em;margin:16px 0 7px;padding-bottom:5px;border-bottom:1px solid var(--bd)}
+.tr{background:var(--s2);border:1.5px solid var(--bd);border-radius:10px;padding:11px 13px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:all .15s;margin-bottom:5px}
+.tr:hover{background:var(--s3);border-color:var(--bd3)}
+.tr-i{font-size:15px;width:22px;flex-shrink:0}.tr-n{flex:1;font-size:13px;font-weight:600;line-height:1.3}
+.tr-c{font-family:var(--M);font-size:9px;color:var(--mut)}.tr-s{font-family:var(--M);font-size:11px;font-weight:700;flex-shrink:0}
+.tr-s.g{color:var(--ok)}.tr-s.w{color:var(--wn)}.tr-s.b{color:var(--no)}.tr-s.n{color:var(--mut)}
+.rag{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.rag.grn{background:var(--ok)}.rag.amb{background:var(--wn)}.rag.red{background:var(--no)}.rag.grey{background:var(--mut)}
+.fc-hd{display:flex;align-items:center;gap:8px;margin-bottom:13px;flex-wrap:wrap}
+.bk{background:var(--s2);border:1px solid var(--bd);color:var(--sub);font-size:12px;font-weight:600;padding:5px 10px;border-radius:7px;cursor:pointer;font-family:var(--B);transition:all .15s}
+.bk:hover{color:var(--tx)}.fc-title{font-family:var(--H);font-size:15px;font-weight:700}
+.fc-prog{font-family:var(--M);font-size:11px;color:var(--sub);margin-left:auto}
+.fc-wrap{perspective:1100px;cursor:pointer;margin-bottom:11px;-webkit-tap-highlight-color:transparent;user-select:none}
+.fc-in{width:100%;min-height:190px;position:relative;transform-style:preserve-3d;transition:transform .43s cubic-bezier(.4,0,.2,1)}
+.fc-in.fl{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:13px;padding:24px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:190px}
+.fc-front{background:var(--s2);border:2px solid var(--bd2)}
+.fc-back{background:var(--s3);border:2px solid var(--bd3);transform:rotateY(180deg)}
+.fc-tag{font-family:var(--M);font-size:9px;color:var(--mut);margin-bottom:7px;letter-spacing:.12em;text-transform:uppercase}
+.fc-q{font-size:clamp(13px,2.6vw,17px);font-weight:700;font-family:var(--H);line-height:1.4}
+.fc-a{font-size:clamp(11px,2vw,13px);line-height:1.75;color:#bac4e0}
+.fc-hint{font-size:11px;color:var(--mut);margin-top:8px}
+.fc-acts{display:flex;gap:7px;justify-content:center;margin-bottom:9px}
+.fca{border:1.5px solid;font-family:var(--B);font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;transition:all .12s;display:none}
+.fca:active{transform:scale(.96)}
+.fca.ag{background:rgba(248,113,113,.08);color:var(--no);border-color:rgba(248,113,113,.3)}
+.fca.hrd{background:rgba(251,191,36,.07);color:var(--wn);border-color:rgba(251,191,36,.3)}
+.fca.got{background:rgba(0,232,122,.09);color:var(--ok);border-color:rgba(0,232,122,.3)}
+.flip-btn{width:100%;background:var(--s3);border:1.5px solid var(--bd2);color:var(--sub);font-family:var(--B);font-size:13px;font-weight:600;padding:10px;border-radius:9px;cursor:pointer;margin-bottom:8px;transition:all .15s}
+.flip-btn:hover{background:var(--bd2);color:var(--tx)}
+.q-hd{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.qtmr{margin-left:auto;font-family:var(--M);font-size:14px;font-weight:700;color:var(--wn);background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.25);padding:4px 11px;border-radius:7px;transition:all .3s}
+.qtmr.red{color:var(--no);background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.3)}
+.q-pb{height:2px;background:var(--s3);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.q-pbf{height:100%;background:linear-gradient(90deg,var(--bio),var(--ec));border-radius:99px;transition:width .3s}
+.q-blk{background:var(--s2);border:1.5px solid var(--bd);border-radius:13px;padding:20px}
+.q-num{font-family:var(--M);font-size:9px;color:var(--sub);margin-bottom:5px;letter-spacing:.1em;text-transform:uppercase}
+.q-txt{font-size:14px;font-weight:700;font-family:var(--H);margin-bottom:15px;line-height:1.5}
+.q-opts{display:flex;flex-direction:column;gap:6px}
+.q-opt{background:var(--s1);border:1.5px solid var(--bd);color:var(--tx);font-family:var(--B);font-size:13px;padding:11px 13px;border-radius:8px;cursor:pointer;display:flex;gap:9px;align-items:flex-start;text-align:left;transition:all .12s;line-height:1.4;width:100%}
+.q-opt:hover:not(:disabled){border-color:var(--bd3);background:var(--s2)}
+.q-opt:disabled{cursor:not-allowed}
+.q-bd{width:21px;height:21px;border-radius:4px;background:var(--bd);font-family:var(--M);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--sub);margin-top:1px}
+.q-opt.cor{border-color:var(--ok);background:rgba(0,232,122,.06)}.q-opt.cor .q-bd{background:var(--ok);color:#000}
+.q-opt.wr{border-color:var(--no);background:rgba(248,113,113,.06)}.q-opt.wr .q-bd{background:var(--no);color:#fff}
+.q-fb{margin-top:11px;padding:10px 12px;border-radius:8px;font-size:12.5px;line-height:1.6;display:none}
+.q-fb.ok{display:block;background:rgba(0,232,122,.06);border:1px solid rgba(0,232,122,.2);color:#70ffc0}
+.q-fb.no{display:block;background:rgba(248,113,113,.06);border:1px solid rgba(248,113,113,.2);color:#fca5a5}
+.bl-bar{height:3px;border-radius:99px;margin-bottom:7px;transition:width 1s linear,background .3s}
+.bl-tmr{text-align:right;font-family:var(--M);font-size:11px;color:var(--wn);margin-bottom:9px}
+.bl-card{background:var(--s2);border:2px solid var(--bd2);border-radius:13px;padding:20px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin-bottom:11px}
+.bl-q{font-family:var(--H);font-size:clamp(14px,3.5vw,21px);font-weight:800;margin-bottom:13px;line-height:1.3}
+.bl-inp{width:100%;background:var(--s1);border:1.5px solid var(--bd2);color:var(--tx);font-size:14px;font-family:var(--B);padding:10px 13px;border-radius:8px;text-align:center;outline:none;transition:border-color .15s}
+.bl-inp:focus{border-color:var(--bd3)}.bl-inp.ok{border-color:var(--ok)}.bl-inp.no{border-color:var(--no)}
+.result{background:var(--s2);border:1.5px solid var(--bd);border-radius:13px;padding:26px;text-align:center;margin-bottom:16px}
+.result-pct{font-family:var(--H);font-size:60px;font-weight:800;line-height:1}
+.result-sub{color:var(--sub);font-size:13px;margin-top:4px}
+.result-grade{font-size:19px;font-weight:700;margin-top:10px}
+.g-as{color:var(--go)}.g-a{color:var(--ok)}.g-b{color:var(--ec)}.g-c{color:var(--wn)}.g-f{color:var(--no)}
+.result-acts{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.rb{background:var(--s3);border:1.5px solid var(--bd2);color:var(--tx);font-family:var(--B);font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer;transition:all .15s}
+.rb:hover{background:var(--bd2)}.rb.p{background:rgba(0,232,122,.09);border-color:rgba(0,232,122,.3);color:var(--ok)}
+.note-card{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:13px;cursor:pointer;transition:all .15s;margin-bottom:6px}
+.note-card:hover{border-color:var(--bd3);background:var(--s3)}
+.note-card h4{font-family:var(--H);font-size:13px;font-weight:700;margin-bottom:3px}
+.note-card p{font-size:11px;color:var(--sub);line-height:1.5}
+.note-back{background:var(--s3);border:1px solid var(--bd);color:var(--sub);font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px;cursor:pointer;font-family:var(--B);margin-bottom:12px;transition:all .15s;display:inline-flex;align-items:center;gap:4px}
+.note-back:hover{color:var(--tx)}
+.note-body{font-size:13px;line-height:1.85;color:#b8c4e0}
+.note-body strong{color:var(--bio)}
+#ai-ov{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);z-index:500;display:none;flex-direction:column}
+#ai-ov.open{display:flex}
+.ai-panel{background:var(--s1);border-top:1px solid var(--bd);display:flex;flex-direction:column;height:100%}
+.ai-hd{padding:13px 15px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:9px;flex-shrink:0}
+.ai-title{font-family:var(--H);font-size:15px;font-weight:700;flex:1}
+.ai-title em{background:linear-gradient(135deg,var(--bio),var(--ec));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal}
+.ai-close{background:var(--s2);border:1px solid var(--bd);color:var(--sub);font-size:16px;width:30px;height:30px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.ai-close:hover{color:var(--tx)}
+.ai-modes{display:flex;gap:5px;flex-wrap:wrap;padding:9px 15px;border-bottom:1px solid var(--bd);flex-shrink:0}
+.ai-mode{font-family:var(--B);font-size:11px;font-weight:700;padding:5px 9px;border-radius:6px;cursor:pointer;border:1.5px solid var(--bd);background:var(--s2);color:var(--sub);transition:all .15s;white-space:nowrap}
+.ai-mode:hover{color:var(--tx)}.ai-mode.on{background:rgba(0,232,122,.09);border-color:rgba(0,232,122,.3);color:var(--bio)}
+.ai-subjs{display:flex;gap:5px;padding:8px 15px;border-bottom:1px solid var(--bd);overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.ai-subjs::-webkit-scrollbar{display:none}
+.ai-sj{font-family:var(--B);font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;cursor:pointer;border:1px solid var(--bd);background:var(--s2);color:var(--sub);transition:all .15s;white-space:nowrap;flex-shrink:0}
+.ai-sj.on-bio{border-color:rgba(0,232,122,.4);color:var(--bio);background:rgba(0,232,122,.07)}
+.ai-sj.on-chem{border-color:rgba(255,90,46,.4);color:var(--ch);background:rgba(255,90,46,.07)}
+.ai-sj.on-econ{border-color:rgba(56,196,251,.4);color:var(--ec);background:rgba(56,196,251,.07)}
+.ai-sj.on-all{border-color:rgba(180,142,255,.4);color:var(--ex);background:rgba(180,142,255,.07)}
+.ai-msgs{flex:1;overflow-y:auto;padding:13px 15px;display:flex;flex-direction:column;gap:10px}
+.ai-msg{max-width:88%;border-radius:11px;padding:11px 13px;font-size:13.5px;line-height:1.68}
+.ai-msg.u{align-self:flex-end;background:rgba(0,232,122,.1);border:1px solid rgba(0,232,122,.2);color:var(--tx)}
+.ai-msg.b{align-self:flex-start;background:var(--s2);border:1px solid var(--bd);color:var(--tx)}
+.ai-loading::after{content:'⬤ ⬤ ⬤';font-size:10px;color:var(--sub);letter-spacing:4px;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+.ai-inp-row{padding:11px 15px;border-top:1px solid var(--bd);display:flex;gap:7px;flex-shrink:0}
+.ai-inp{flex:1;background:var(--s2);border:1.5px solid var(--bd);color:var(--tx);font-family:var(--B);font-size:13px;padding:9px 12px;border-radius:9px;outline:none;resize:none;max-height:90px;transition:border-color .15s}
+.ai-inp:focus{border-color:var(--bd3)}
+.ai-send{background:linear-gradient(135deg,var(--bio),var(--ec));color:#000;font-family:var(--B);font-size:13px;font-weight:700;padding:9px 14px;border-radius:9px;border:none;cursor:pointer;flex-shrink:0;transition:opacity .15s}
+.ai-send:hover{opacity:.88}
+.ai-starters{display:flex;flex-direction:column;gap:5px;margin:7px 0}
+.ai-st{background:var(--s3);border:1px solid var(--bd);color:var(--sub);font-size:12px;padding:7px 10px;border-radius:7px;cursor:pointer;text-align:left;font-family:var(--B);transition:all .15s}
+.ai-st:hover{color:var(--tx);border-color:var(--bd3)}
+.btn{background:var(--s3);border:1.5px solid var(--bd2);color:var(--tx);font-family:var(--B);font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.btn:hover{background:var(--bd2)}
+.toast{position:fixed;top:62px;right:13px;background:rgba(255,215,0,.1);border:1.5px solid rgba(255,215,0,.3);color:var(--go);font-family:var(--H);font-size:13px;font-weight:700;padding:8px 13px;border-radius:8px;z-index:9999;pointer-events:none;animation:tin .2s ease,tout .3s 1.8s forwards}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tout{to{opacity:0;transform:translateY(-8px)}}
+.cp{position:fixed;width:7px;height:7px;border-radius:2px;pointer-events:none;z-index:9998;animation:cf 1.6s ease forwards}
+@keyframes cf{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+@media(max-width:560px){.stat-grid{grid-template-columns:1fr 1fr}.subj-grid{grid-template-columns:1fr}.diag-grid{grid-template-columns:1fr}.ai-msg{max-width:95%}}
+</style>
+</head>
+<body>
+
+<div id="sp">
+  <div class="sp-t">Revision <em>HQ</em></div>
+  <div class="sp-sub">AQA Biology · AQA Chemistry · Edexcel Economics A</div>
+  <div class="sp-bar"><div class="sp-fill"></div></div>
+  <div class="sp-verse">"Man gets only what he strives for." — 53:39</div>
+</div>
+
+<div class="hd">
+  <div class="hd-logo">Revision <em>HQ</em></div>
+  <div class="hd-r">
+    <div class="hd-streak">🔥 <span id="hd-st">0</span>d</div>
+    <div class="hd-xp">⚡ <span id="hd-xp">0</span> XP</div>
+    <button class="ai-btn" onclick="openAI()">🤖 AI Tutor</button>
+  </div>
+</div>
+
+<div class="mnav">
+  <button class="nb hm on" onclick="goPage('home',this)">🏠 Home</button>
+  <button class="nb bio" onclick="goPage('bio',this)">🧬 Biology</button>
+  <button class="nb ch"  onclick="goPage('chem',this)">⚗️ Chemistry</button>
+  <button class="nb ec"  onclick="goPage('econ',this)">📊 Economics</button>
+  <button class="nb ex"  onclick="goPage('exam',this)">✍️ Exam Tech</button>
+</div>
+
+<div class="pg on" id="pg-home">
+  <div class="dash-title">Welcome back, <em>Sami</em> 💪</div>
+  <div id="daily-hadith" class="hadith-box">Loading...</div>
+  <div class="stat-grid">
+    <div class="stat"><div class="stat-n" style="color:var(--bio)" id="st-cards">0</div><div class="stat-l">Cards Done</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--ok)" id="st-acc">0%</div><div class="stat-l">Accuracy</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--ec)" id="st-sess">0</div><div class="stat-l">Sessions</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--go)" id="st-xp">0</div><div class="stat-l">Total XP</div></div>
+  </div>
+  <div class="sh">📚 Your Subjects</div>
+  <div class="subj-grid">
+    <div class="sc bio" onclick="goPage('bio',document.querySelectorAll('.nb')[1])">
+      <div class="sc-i">🧬</div><div class="sc-n">Biology</div><div class="sc-b">AQA · 7402</div>
+      <div class="sc-pb"><div class="sc-pf" id="spb-bio" style="width:0%"></div></div><div class="sc-pt" id="spt-bio">0% mastered</div>
+    </div>
+    <div class="sc ch" onclick="goPage('chem',document.querySelectorAll('.nb')[2])">
+      <div class="sc-i">⚗️</div><div class="sc-n">Chemistry</div><div class="sc-b">AQA · 7405</div>
+      <div class="sc-pb"><div class="sc-pf" id="spb-chem" style="width:0%"></div></div><div class="sc-pt" id="spt-chem">0% mastered</div>
+    </div>
+    <div class="sc ec" onclick="goPage('econ',document.querySelectorAll('.nb')[3])">
+      <div class="sc-i">📊</div><div class="sc-n">Economics</div><div class="sc-b">Edexcel · 9EC0</div>
+      <div class="sc-pb"><div class="sc-pf" id="spb-econ" style="width:0%"></div></div><div class="sc-pt" id="spt-econ">0% mastered</div>
+    </div>
+    <div class="sc ex" onclick="goPage('exam',document.querySelectorAll('.nb')[4])">
+      <div class="sc-i">✍️</div><div class="sc-n">Exam Technique</div><div class="sc-b">All Subjects</div>
+      <div class="sc-pb"><div class="sc-pf" id="spb-exam" style="width:0%"></div></div><div class="sc-pt" id="spt-exam">0% mastered</div>
+    </div>
+  </div>
+  <div class="cntdwn">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <h3 style="margin:0">📅 Exam Countdown — Summer 2026</h3>
+      <button id="notif-btn" onclick="requestNotifications()" style="font-family:var(--B);font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;border:1px solid var(--bd2);background:var(--s3);color:var(--sub);cursor:pointer;transition:all .15s">🔔 Reminders</button>
+    </div>
+    <div id="countdown-list"></div>
+    <div id="notif-status" style="margin-top:7px;font-size:11px;color:var(--sub);display:none"></div>
+  </div>
+  <div class="next-box"><h3>🎯 Action Plan</h3><div id="next-actions"></div></div>
+  <div class="diag-grid">
+    <div class="db"><h3>🔴 Weakest Topics</h3><div id="weak-list"><div class="empty-msg">Complete cards to unlock</div></div></div>
+    <div class="db"><h3>🟢 Strongest Topics</h3><div id="strong-list"><div class="empty-msg">Keep studying to see your best</div></div></div>
+  </div>
+</div>
+
+<div class="pg" id="pg-bio">
+  <div class="hero"><div class="hero-i">🧬</div><div class="hero-inf"><h2>AQA Biology</h2><p>Topics 1–8 + Required Practicals · Papers 1, 2 &amp; 3</p></div><div class="hero-pb"><div class="hpbt"><div class="hpbf" style="background:var(--bio)" id="hpb-bio"></div></div><div class="hpbl" id="hpl-bio">0% mastered</div></div></div>
+  <div class="stabs">
+    <button class="stb on" onclick="setTab('bio','topics',this)">📋 Topics</button>
+    <button class="stb" onclick="setTab('bio','notes',this)">📝 Notes</button>
+    <button class="stb" onclick="setTab('bio','all',this)">🃏 All Cards</button>
+    <button class="stb" onclick="setTab('bio','quiz',this)">❓ Quiz</button>
+    <button class="stb" onclick="setTab('bio','blitz',this)">⚡ Blitz</button>
+  </div>
+  <div id="bio-topics"></div>
+  <div id="bio-notes" style="display:none"></div>
+  <div id="bio-all" style="display:none"></div>
+  <div id="bio-quiz" style="display:none"></div>
+  <div id="bio-blitz" style="display:none"></div>
+</div>
+
+<div class="pg" id="pg-chem">
+  <div class="hero"><div class="hero-i">⚗️</div><div class="hero-inf"><h2>AQA Chemistry</h2><p>Physical · Inorganic · Organic · Required Practicals</p></div><div class="hero-pb"><div class="hpbt"><div class="hpbf" style="background:var(--ch)" id="hpb-chem"></div></div><div class="hpbl" id="hpl-chem">0% mastered</div></div></div>
+  <div class="stabs">
+    <button class="stb on" onclick="setTab('chem','topics',this)">📋 Topics</button>
+    <button class="stb" onclick="setTab('chem','notes',this)">📝 Notes</button>
+    <button class="stb" onclick="setTab('chem','all',this)">🃏 All Cards</button>
+    <button class="stb" onclick="setTab('chem','quiz',this)">❓ Quiz</button>
+    <button class="stb" onclick="setTab('chem','blitz',this)">⚡ Blitz</button>
+  </div>
+  <div id="chem-topics"></div>
+  <div id="chem-notes" style="display:none"></div>
+  <div id="chem-all" style="display:none"></div>
+  <div id="chem-quiz" style="display:none"></div>
+  <div id="chem-blitz" style="display:none"></div>
+</div>
+
+<div class="pg" id="pg-econ">
+  <div class="hero"><div class="hero-i">📊</div><div class="hero-inf"><h2>Edexcel Economics A</h2><p>Themes 1–4 · Full 9EC0 Spec</p></div><div class="hero-pb"><div class="hpbt"><div class="hpbf" style="background:var(--ec)" id="hpb-econ"></div></div><div class="hpbl" id="hpl-econ">0% mastered</div></div></div>
+  <div class="stabs">
+    <button class="stb on" onclick="setTab('econ','topics',this)">📋 Topics</button>
+    <button class="stb" onclick="setTab('econ','notes',this)">📝 Notes</button>
+    <button class="stb" onclick="setTab('econ','all',this)">🃏 All Cards</button>
+    <button class="stb" onclick="setTab('econ','quiz',this)">❓ Quiz</button>
+    <button class="stb" onclick="setTab('econ','blitz',this)">⚡ Blitz</button>
+  </div>
+  <div id="econ-topics"></div>
+  <div id="econ-notes" style="display:none"></div>
+  <div id="econ-all" style="display:none"></div>
+  <div id="econ-quiz" style="display:none"></div>
+  <div id="econ-blitz" style="display:none"></div>
+</div>
+
+<div class="pg" id="pg-exam">
+  <div class="hero"><div class="hero-i">✍️</div><div class="hero-inf"><h2>Exam Technique</h2><p>Command Words · Essay Structures · Mark Scheme Logic</p></div><div class="hero-pb"><div class="hpbt"><div class="hpbf" style="background:var(--ex)" id="hpb-exam"></div></div><div class="hpbl" id="hpl-exam">0% mastered</div></div></div>
+  <div class="stabs">
+    <button class="stb on" onclick="setTab('exam','topics',this)">📋 Topics</button>
+    <button class="stb" onclick="setTab('exam','notes',this)">📝 Notes</button>
+    <button class="stb" onclick="setTab('exam','all',this)">🃏 All Cards</button>
+    <button class="stb" onclick="setTab('exam','quiz',this)">❓ Quiz</button>
+    <button class="stb" onclick="setTab('exam','blitz',this)">⚡ Blitz</button>
+  </div>
+  <div id="exam-topics"></div>
+  <div id="exam-notes" style="display:none"></div>
+  <div id="exam-all" style="display:none"></div>
+  <div id="exam-quiz" style="display:none"></div>
+  <div id="exam-blitz" style="display:none"></div>
+</div>
+
+<div id="ai-ov">
+  <div class="ai-panel">
+    <div class="ai-hd">
+      <div class="ai-title">🤖 <em>AI Exam Tutor</em></div>
+      <button onclick="showApiKeyPrompt()" title="Set API Key" style="background:var(--s2);border:1px solid var(--bd);color:var(--sub);font-size:13px;width:30px;height:30px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s">🔑</button>
+      <button class="ai-close" onclick="closeAI()">✕</button>
+    </div>
+    <div class="ai-modes">
+      <button class="ai-mode on" onclick="setAIMode('tutor',this)">💬 Ask</button>
+      <button class="ai-mode" onclick="setAIMode('question',this)">📝 Exam Q</button>
+      <button class="ai-mode" onclick="setAIMode('mark',this)">✅ Mark Me</button>
+      <button class="ai-mode" onclick="setAIMode('explain',this)">🔬 Explain</button>
+      <button class="ai-mode" onclick="setAIMode('quickfire',this)">⚡ Quick Fire</button>
+    </div>
+    <div class="ai-subjs">
+      <button class="ai-sj" onclick="setAISj('bio',this)">🧬 Biology</button>
+      <button class="ai-sj" onclick="setAISj('chem',this)">⚗️ Chemistry</button>
+      <button class="ai-sj" onclick="setAISj('econ',this)">📊 Economics</button>
+      <button class="ai-sj on-all" onclick="setAISj('all',this)">🌐 Any</button>
+    </div>
+    <div class="ai-msgs" id="ai-msgs"></div>
+    <div class="ai-inp-row">
+      <textarea class="ai-inp" id="ai-inp" rows="1" placeholder="Ask your question..." onkeydown="aiKey(event)"></textarea>
+      <button class="ai-send" onclick="sendAI()">Send →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  PART 2 — DATA
+// ═══════════════════════════════════════════════════════════
+const DATA = {
+bio:[
+{id:'bio-1',sec:'Paper 1',n:'Biological Molecules',i:'🔬',cards:[
+{q:'What is the monomer of a polysaccharide?',a:'Alpha or beta glucose (monosaccharide). Polysaccharides are condensation polymers of monosaccharides joined by glycosidic bonds.',opts:['Fatty acid','Amino acid','Glycerol']},
+{q:'What type of bond joins monosaccharides in a polysaccharide?',a:'A glycosidic bond, formed by a condensation reaction (releasing water). E.g. 1,4-glycosidic bond in starch/cellulose, 1,6-glycosidic in amylopectin/glycogen.',opts:['Peptide bond','Hydrogen bond','Disulfide bond']},
+{q:'How does the structure of amylose differ from amylopectin?',a:'Amylose is an unbranched helix (α-1,4 links only). Amylopectin is branched (α-1,4 backbone + α-1,6 branch points every ~10 residues).',opts:['Amylose is branched; amylopectin is unbranched','Amylose contains β-glucose; amylopectin contains α-glucose','Amylose is made of fructose; amylopectin is made of glucose']},
+{q:'Why is cellulose strong for cell walls?',a:'Beta glucose forms straight chains. Adjacent chains are linked by many hydrogen bonds between –OH groups, forming microfibrils with high tensile strength.',opts:['Alpha glucose coils into a helix providing rigidity','Cellulose chains are cross-linked by covalent peptide bonds','Cellulose forms a 3D lattice held by ionic bonds']},
+{q:'What is a triglyceride and how is it formed?',a:'Three fatty acids esterified to one glycerol molecule via three ester bonds, each formed by a condensation reaction releasing water.',opts:['Two fatty acids joined to a phosphate group by peptide bonds','One fatty acid and two glycerol molecules joined by glycosidic bonds','Three glycerol molecules joined to one fatty acid by hydrogen bonds']},
+{q:'How does a phospholipid differ from a triglyceride?',a:'One fatty acid is replaced by a phosphate group. The phosphate head is hydrophilic; the two fatty acid tails are hydrophobic — enabling bilayer formation.',opts:['Phospholipids have three fatty acids and no glycerol','Phospholipids have a glucose head group instead of glycerol','Phospholipids have a fourth fatty acid attached to phosphate']},
+{q:'What is the difference between a saturated and unsaturated fatty acid?',a:'Saturated: no C=C double bonds, straight chain, pack tightly (solid at RT). Unsaturated: one or more C=C double bonds, kinked chain, less tight packing (liquid at RT).',opts:['Saturated fatty acids have C=C double bonds; unsaturated have none','Saturated fatty acids have an odd number of carbons; unsaturated have even','Saturated fatty acids are shorter; unsaturated are longer']},
+{q:'Describe the primary structure of a protein.',a:'The sequence of amino acids in the polypeptide chain, held by peptide bonds formed by condensation reactions between the amine group of one amino acid and the carboxyl group of the next.',opts:['The 3D folded shape of the polypeptide due to R-group interactions','The coiling into alpha helices stabilised by hydrogen bonds','The arrangement of multiple polypeptide chains around a central metal ion']},
+{q:'What bonds maintain the secondary structure of a protein?',a:'Hydrogen bonds between the –C=O and –N–H groups of the peptide backbone (not R groups). Produces α-helices and β-pleated sheets.',opts:['Disulfide bonds between adjacent cysteine R groups','Ionic bonds between oppositely charged R groups','Van der Waals forces between non-polar R groups']},
+{q:'Describe the Benedict\'s test for reducing sugars.',a:'Add Benedict\'s reagent (blue) and heat at ~80°C. Reducing sugars reduce Cu²⁺ to Cu⁺, forming a brick-red precipitate. Non-reducing sugars stay blue.',opts:['Add iodine solution — blue-black indicates reducing sugar','Add biuret reagent and heat — purple colour indicates reducing sugar','Add DCPIP — decolourisation indicates reducing sugar']},
+{q:'Describe the iodine test for starch.',a:'Add iodine solution (yellow-brown). In the presence of starch, iodine molecules slot into the amylose helix → blue-black colour.',opts:['Add Benedict\'s reagent — brick-red precipitate confirms starch','Add biuret reagent — purple colour indicates starch','Add DCPIP — orange colour indicates starch']},
+{q:'Describe the biuret test for proteins.',a:'Add biuret reagent (dilute NaOH + CuSO₄). Cu²⁺ ions form a complex with peptide bonds → colour changes from blue to purple/violet.',opts:['Add Benedict\'s reagent — purple colour shows protein','Add iodine solution — purple colour indicates protein','Add Sudan III solution — red layer indicates protein']},
+{q:'Why does water have a high specific heat capacity?',a:'Many hydrogen bonds between water molecules must be broken before temperature rises. Resists temperature change → stable aquatic habitats and body temperature regulation.',opts:['Because water molecules are large and have high mass','Because water has covalent bonds that cannot be broken by heat','Because water contains dissolved ions that absorb thermal energy']},
+{q:'What is the structure of ATP and why is it useful?',a:'Adenosine (adenine + ribose) + 3 phosphate groups. Terminal phosphate bond easily hydrolysed (ATPase) releasing ~30 kJ/mol. ATP → ADP + Pᵢ. Immediately usable energy.',opts:['ATP contains 3 glucose units linked by glycosidic bonds','ATP is a lipid carrier with a fatty acid chain releasing energy by oxidation','ATP contains deoxyribose and uracil; energy released when base pairs break']}
+]},
+{id:'bio-2',sec:'Paper 1',n:'Cells',i:'🔬',cards:[
+{q:'What are the key differences between prokaryotic and eukaryotic cells?',a:'Prokaryotic: no membrane-bound nucleus, naked circular DNA, 70S ribosomes, no membrane-bound organelles, smaller (~1–10 µm). Eukaryotic: membrane-bound nucleus, 80S ribosomes, membrane-bound organelles, larger (10–100 µm).',opts:['Prokaryotes have a nucleus but lack mitochondria; eukaryotes have mitochondria but lack a nucleus','Prokaryotes are always multicellular; eukaryotes are always unicellular','Prokaryotes contain 80S ribosomes; eukaryotes contain 70S ribosomes']},
+{q:'What is the fluid mosaic model of membrane structure?',a:'Phospholipid bilayer with proteins — some spanning the bilayer (intrinsic/integral), some on the surface (peripheral). Proteins and lipids move laterally (fluid). Cholesterol adds stability. Glycoproteins/glycolipids on outer surface.',opts:['A rigid lattice of proteins held in a fixed phospholipid monolayer','A model where proteins are fixed in position surrounded by a fluid lipid core','A bilayer of proteins with lipid molecules embedded at fixed positions']},
+{q:'Define osmosis.',a:'The net movement of water molecules from a region of higher water potential to a region of lower water potential (down a water potential gradient) across a partially permeable membrane.',opts:['The movement of solute molecules from high to low concentration without a membrane','The movement of water against its concentration gradient using ATP energy','The bulk flow of water and solutes through a channel protein by hydrostatic pressure']},
+{q:'What is the resolution of a light microscope vs an electron microscope?',a:'Light microscope: ~200 nm resolution, max useful magnification ×1500. TEM: ~0.1 nm resolution (×200,000+). SEM: ~5 nm, creates 3D images. EM uses electrons (shorter wavelength than light).',opts:['Light microscope: 0.1 nm; electron microscope: 200 nm','Light microscope: 20 nm; electron microscope: 2 nm','Light microscope: 1 µm; electron microscope: 0.01 µm']},
+{q:'What is the formula for calculating magnification?',a:'Magnification = Image size ÷ Actual size. Always convert units (e.g. mm → µm: multiply by 1000).',opts:['Magnification = Actual size × Image size','Magnification = Actual size ÷ Image size','Magnification = Image size + Actual size ÷ 2']},
+{q:'What is the role of cholesterol in the cell membrane?',a:'Sits between phospholipid tails. At high temp: reduces fluidity (prevents excess movement). At low temp: prevents packing of fatty acid tails, maintaining fluidity. Reduces permeability to water-soluble molecules.',opts:['Acts as a receptor protein for hydrophilic signal molecules','Forms channels for passive transport of glucose','Increases permeability of the membrane to charged ions']},
+{q:'Compare facilitated diffusion and active transport.',a:'Both use membrane proteins. FD: passive, down concentration gradient, no ATP. AT: against concentration gradient, requires ATP, uses carrier proteins that change shape (e.g. Na⁺/K⁺ pump).',opts:['Facilitated diffusion requires ATP; active transport does not','Both processes move molecules against their concentration gradient','Facilitated diffusion only moves water; active transport moves all other molecules']},
+{q:'What is co-transport? Give an example.',a:'A carrier protein uses the gradient of one molecule (set up by active transport) to move a second molecule against its gradient. Example: Na⁺/glucose co-transporter in ileum. Na⁺ gradient (set by Na⁺/K⁺ ATPase) drives glucose uptake.',opts:['Co-transport is when two molecules are moved by the same ATP-powered pump simultaneously','Co-transport is the movement of two ions in opposite directions through the same channel','Co-transport occurs when a molecule moves through two separate channels sequentially']}
+]},
+{id:'bio-3',sec:'Paper 1',n:'Exchange & Transport',i:'🫁',cards:[
+{q:'What factors affect the rate of diffusion across an exchange surface? (Fick\'s Law)',a:'Rate ∝ (Surface area × Concentration difference) ÷ Thickness of exchange surface. Adaptations to increase rate: large SA, steep gradient, thin surface.',opts:['Rate ∝ Surface area ÷ (Concentration difference × Thickness)','Rate ∝ (Concentration difference × Thickness) ÷ Surface area','Rate ∝ (Surface area × Thickness) ÷ Concentration difference']},
+{q:'How are fish gills adapted for efficient gas exchange?',a:'Many gill filaments and lamellae (large SA). Very thin epithelium (short diffusion path). Countercurrent flow: blood flows opposite to water → maintains steep O₂ gradient along entire length.',opts:['Fish use parallel flow — blood and water travel in same direction','Gills are covered by thick mucus layers that maintain large concentration gradients','Fish pump blood through gills using a two-chambered heart that maintains high pressure']},
+{q:'What is the Bohr effect?',a:'Increased CO₂ (in active tissues) lowers pH → haemoglobin has reduced affinity for O₂ (curve shifts right) → more O₂ released at the same partial pressure. Facilitates O₂ delivery to respiring tissues.',opts:['Increased CO₂ increases haemoglobin affinity for O₂','The Bohr effect describes the increase in O₂ solubility in plasma at high CO₂','Decreased CO₂ in the lungs causes haemoglobin to release all bound O₂']},
+{q:'How is CO₂ transported in the blood?',a:'~85% as hydrogencarbonate ions (HCO₃⁻): CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻ (catalysed by carbonic anhydrase in RBCs). ~10% bound to haemoglobin as carbaminohaemoglobin. ~5% dissolved in plasma.',opts:['~85% bound to haemoglobin; ~10% dissolved in plasma; ~5% as bicarbonate','~70% dissolved in plasma; ~20% carbaminohaemoglobin; ~10% bicarbonate','~50% carbaminohaemoglobin; ~50% bicarbonate; none dissolved']},
+{q:'What is the role of the Casparian strip?',a:'A band of suberin (impermeable wax) in the radial and transverse walls of endodermal cells. Blocks the apoplast pathway, forcing water and solutes through the symplast. Allows selective control of mineral ion uptake into xylem.',opts:['A region of xylem tissue that prevents backflow of water from xylem to cortex','A band of lignin in xylem walls that prevents the cell from collapsing under tension','A layer of cellulose in the mesophyll that forces CO₂ along a specific pathway']},
+{q:'Explain the cohesion-tension theory of water movement in xylem.',a:'Transpiration from leaves creates tension (negative pressure) in xylem. Water molecules cohesion (H-bonds) form an unbroken column. Tension pulls column up — driven by transpiration pull. Adhesion to xylem walls also assists.',opts:['Root pressure alone forces water up the xylem by active pumping','Water is pushed up by capillary action alone due to narrow xylem diameter','Xylem cells actively contract using actin filaments to pull water upward']},
+{q:'Describe the mass flow hypothesis for phloem transport.',a:'High solute concentration at source (leaf — sucrose loaded by active transport) → low ψ → water enters → high pressure. Low solute at sink (root — sucrose unloaded) → high ψ → water leaves → low pressure. Pressure gradient drives mass flow.',opts:['Phloem relies on cohesion-tension exactly like xylem','Sucrose moves by diffusion alone down a concentration gradient through sieve tubes','Phloem companion cells actively contract to push sucrose through sieve plates']},
+{q:'Describe the cardiac cycle.',a:'Atrial systole: atria contract, AV valves open, blood enters ventricles. Ventricular systole: ventricles contract, AV valves close (lub), semi-lunar valves open, blood ejected. Diastole: all relax, semi-lunar valves close (dub), blood refills.',opts:['Diastole is when ventricles contract; atrial systole is when ventricles relax','Semi-lunar valves open during diastole to allow blood return to ventricles','AV valves close during atrial systole to prevent backflow into atria']}
+]},
+{id:'bio-4',sec:'Paper 1',n:'Genetic Information',i:'🧬',cards:[
+{q:'Describe transcription.',a:'In nucleus. RNA polymerase binds to promoter, unwinds DNA. Moves 3′→5′ along template strand, synthesises complementary mRNA (5′→3′). Pre-mRNA spliced (introns removed) → mature mRNA exits via nuclear pore.',opts:['tRNA is synthesised from RNA using reverse transcriptase in the cytoplasm','mRNA is directly copied from the amino acid sequence using ribosomes in the nucleus','DNA polymerase synthesises mRNA by reading the coding strand from 5′ to 3′']},
+{q:'Describe translation.',a:'At ribosome. mRNA thread through ribosome. tRNA anticodon complementary to codon brings correct amino acid. Peptide bond formed (condensation). Ribosome moves along (5′→3′); tRNA released; continues until stop codon.',opts:['Translation occurs in the nucleus; ribosomes decode DNA directly','tRNA moves along the DNA template to match anticodons to DNA bases','Amino acids are joined by glycosidic bonds as the ribosome moves along tRNA']},
+{q:'What is the universal and degenerate genetic code?',a:'Universal: same codons code for same amino acids in virtually all organisms. Degenerate: most amino acids coded for by more than one codon (64 codons; 20 amino acids + 3 stop codons). Reduces effect of mutations.',opts:['Universal means one codon exists per amino acid; degenerate means some codons code for nothing','The genetic code is universal because DNA is the same molecule in all organisms','Degenerate means the code changes with temperature; universal means only found in eukaryotes']},
+{q:'What is semi-conservative replication? How was it demonstrated?',a:'Each new DNA molecule contains one original (template) strand + one new strand. Meselson-Statt: grew E. coli in ¹⁵N, switched to ¹⁴N. After 1 generation → intermediate band only. After 2 generations → intermediate + light bands.',opts:['Both strands are new copies; the original DNA is broken down','One daughter cell receives the original DNA intact; the other receives entirely new DNA','Each daughter DNA contains fragments of both original strands — dispersive replication']},
+{q:'What is the difference between mitosis and meiosis?',a:'Mitosis: 1 division, 2 daughter cells, genetically identical (diploid), no crossing over, for growth/repair. Meiosis: 2 divisions, 4 daughter cells, genetically unique (haploid), crossing over + independent assortment, for gamete production.',opts:['Mitosis produces 4 haploid cells; meiosis produces 2 diploid cells','Meiosis produces genetically identical cells; mitosis produces genetically unique cells','Crossing over occurs during mitosis in prophase I; meiosis lacks this process']},
+{q:'How does meiosis generate genetic variation?',a:'(1) Crossing over in prophase I: non-sister chromatids of homologous chromosomes exchange segments at chiasmata → new allele combinations. (2) Independent assortment: random orientation of homologous pairs at metaphase I → 2²³ combinations in humans.',opts:['Meiosis generates variation only through DNA mutation during S phase','Independent assortment occurs at metaphase II only; crossing over occurs at anaphase I','Variation is generated by DNA polymerase errors at a higher rate in meiosis']}
+]},
+{id:'bio-5',sec:'Paper 1',n:'Energy Transfers',i:'⚡',cards:[
+{q:'Where does the light-dependent reaction occur and what does it produce?',a:'Thylakoid membranes (grana). Produces: ATP (photophosphorylation), reduced NADP (NADPH), and O₂ (from photolysis of water). These products are used in the Calvin cycle.',opts:['Stroma; produces glucose, NADP, and ADP directly','Outer chloroplast membrane; produces NADPH, RuBP, and CO₂','Matrix of mitochondria; produces ATP, FADH₂, and NADH']},
+{q:'Describe the Calvin cycle.',a:'In stroma. (1) CO₂ fixation: CO₂ + RuBP (5C) → 2× GP (3C), catalysed by RuBisCO. (2) Reduction: GP → G3P using ATP + NADPH. (3) Regeneration: G3P → RuBP using ATP. Net: 1 G3P per 3CO₂ for biosynthesis.',opts:['CO₂ combines with G3P to form GP; RuBP is produced from glucose using NADPH only','CO₂ is fixed by combining with ATP to form RuBP; NADPH is the final product','Calvin cycle occurs on thylakoid membranes; G3P is converted to CO₂ using NADPH']},
+{q:'Name the four stages of aerobic respiration and where each occurs.',a:'(1) Glycolysis: cytoplasm. (2) Link reaction: mitochondrial matrix. (3) Krebs cycle: mitochondrial matrix. (4) Oxidative phosphorylation (ETC + chemiosmosis): inner mitochondrial membrane.',opts:['(1) Glycolysis: nucleus; (2) Krebs: cytoplasm; (3) Link: RER; (4) ETC: outer membrane','(1) Glycolysis: matrix; (2) Krebs: cytoplasm; (3) Link: inner membrane; (4) ETC: stroma','(1) Krebs: cytoplasm; (2) Glycolysis: matrix; (3) ETC: nucleus; (4) Link: Golgi']},
+{q:'Describe glycolysis. What are the net products per glucose?',a:'Cytoplasm. Glucose (6C) → 2 pyruvate (3C). Net: 2 ATP, 2 NADH per glucose. No O₂ required.',opts:['Glycolysis produces 6 ATP, 2 FADH₂, 2 CO₂ and occurs in the mitochondrial matrix','Glycolysis produces 4 NADH, 2 ATP, 2 acetyl CoA with no carbon loss','Glycolysis uses 4 ATP, produces 2 pyruvate and 2 FADH₂, with release of CO₂']},
+{q:'How does chemiosmosis produce ATP?',a:'NADH/FADH₂ donate electrons to ETC (inner membrane). Electrons pass through protein complexes → H⁺ pumped from matrix to intermembrane space → gradient → H⁺ flows back through ATP synthase → ATP. O₂ is final electron acceptor → H₂O.',opts:['ATP is produced by substrate-level phosphorylation when electrons bind directly to ADP','H⁺ ions are pumped from intermembrane space into matrix; this drives ATP synthesis directly','Electrons from NADH flow through ATP synthase to produce H₂O and ATP simultaneously']},
+{q:'What is anaerobic respiration in animals vs yeast?',a:'Animals: pyruvate + NADH → lactate + NAD⁺. Yeast: pyruvate → ethanal + CO₂ → ethanol + NAD⁺. Both regenerate NAD⁺ allowing glycolysis to continue. Only 2 ATP per glucose.',opts:['Animals produce ethanol; yeast produce lactate in anaerobic respiration','Both animals and yeast produce CO₂ and ethanol during anaerobic respiration','Anaerobic respiration in animals uses the Krebs cycle but not the ETC']}
+]},
+{id:'bio-6',sec:'Paper 2',n:'Organisms & Environment',i:'🌿',cards:[
+{q:'What is the difference between GPP and NPP?',a:'GPP: total energy fixed by plants via photosynthesis. NPP = GPP − R (plant respiration). NPP determines the biomass available to the next trophic level.',opts:['NPP = GPP + R; GPP is the energy lost to consumers','GPP = NPP − R; respiration adds to the available biomass','NPP is the total energy fixed; GPP is the net energy after animal consumption']},
+{q:'Why is energy transfer between trophic levels typically ~10%?',a:'Losses: not all ingested (faeces). Not all assimilated energy used for production — much lost as heat via respiration; some as urine/excretion. Only energy used for growth is available to next trophic level.',opts:['Exactly 90% is lost as light; only 10% is captured as chemical energy','Energy is lost only in faeces; 90% is absorbed but stored in indigestible cellulose','10% efficiency only applies to aquatic ecosystems; terrestrial ecosystems have 50%']},
+{q:'Describe the nitrogen cycle.',a:'Fixation: N₂ → NH₄⁺ by Rhizobium/Azotobacter. Nitrification: NH₄⁺ → NO₂⁻ (Nitrosomonas) → NO₃⁻ (Nitrobacter), aerobic. Ammonification: decomposers → NH₄⁺. Denitrification: NO₃⁻ → N₂ by Pseudomonas, anaerobic.',opts:['Denitrification converts N₂ to NO₃⁻; nitrification converts NO₃⁻ to NH₄⁺','Rhizobium converts NO₃⁻ to N₂; Nitrobacter fixes atmospheric N₂ into NH₃','Ammonification converts N₂ directly to amino acids without intermediate compounds']},
+{q:'What is Simpson\'s Diversity Index (D)?',a:'D = 1 − [Σn(n−1)/N(N−1)]. Where n = number of individuals of each species, N = total individuals. D ranges 0–1. D close to 1 = high diversity. D close to 0 = low diversity.',opts:['D = Σn/N; a higher value means lower diversity','D = N/Σn²; values >1 indicate high diversity','D = Σ(n/N)²; D = 1 indicates only one species present']},
+{q:'What is primary vs secondary succession?',a:'Primary: starts on bare, lifeless substrate (no soil). Pioneer species establish. Secondary: soil already exists but community disrupted (e.g. after fire). Faster than primary.',opts:['Primary succession occurs after a fire; secondary succession occurs on bare rock','Both types are identical; only the name differs depending on climate zone','Secondary starts on bare rock with no organisms; primary starts on disturbed soil']}
+]},
+{id:'bio-7',sec:'Paper 2',n:'Genetics & Evolution',i:'🧬',cards:[
+{q:'State the Hardy-Weinberg principle and its assumptions.',a:'In a non-evolving population: p² + 2pq + q² = 1 (genotype frequencies) and p + q = 1 (allele frequencies). Assumptions: large population, random mating, no migration, no mutation, no natural selection.',opts:['p² + q² = 1; p + 2pq + q = 1; assumes all individuals are heterozygous','p + q² = 1; requires small isolated populations for Hardy-Weinberg to hold','Hardy-Weinberg assumes selection pressure is constant across all genotypes']},
+{q:'What is codominance? Give an example.',a:'Both alleles expressed simultaneously in heterozygote. Example: ABO blood groups — IAIB → blood type AB. Sickle cell: HbA/HbS → both normal and sickle haemoglobin produced.',opts:['Codominance is when one allele masks the other completely in heterozygotes','Codominance occurs when neither allele is expressed in the heterozygote','Codominance is an example of sex linkage where both sex chromosomes carry the allele']},
+{q:'What is natural selection? Describe directional selection.',a:'Organisms with beneficial alleles survive and reproduce more → pass alleles to next generation → allele frequency changes. Directional: selection favours one extreme phenotype. E.g. antibiotic resistance, darker peppered moths.',opts:['Natural selection increases all variation equally over time','Directional selection always favours the intermediate phenotype','Natural selection operates on genotype directly, not on phenotype']},
+{q:'What is the difference between allopatric and sympatric speciation?',a:'Allopatric: geographic isolation → separate gene pools → genetic divergence → reproductive isolation → new species. Sympatric: reproductive isolation without geographic barrier (e.g. polyploidy in plants).',opts:['Allopatric speciation occurs without isolation; sympatric requires geographic barriers','Both allopatric and sympatric speciation require physical barriers to be complete','Sympatric speciation only occurs in animals; allopatric only in plants']}
+]},
+{id:'bio-8',sec:'Paper 2',n:'Homeostasis & Response',i:'⚡',cards:[
+{q:'Describe the role of ADH in osmoregulation.',a:'Blood osmolarity rises → hypothalamic osmoreceptors detect → posterior pituitary releases ADH → binds to receptors in collecting duct/DCT → aquaporins inserted → more water reabsorbed → smaller volume of concentrated urine → osmolarity falls (negative feedback).',opts:['ADH is released when blood osmolarity falls; it prevents water reabsorption in the loop of Henle','ADH increases urine volume by preventing aquaporin insertion in the PCT','ADH is produced in the anterior pituitary and acts on the Bowman\'s capsule']},
+{q:'Describe the resting membrane potential and how it is maintained.',a:'~–70 mV (inside negative). Maintained by Na⁺/K⁺ ATPase pump: 3Na⁺ out, 2K⁺ in (active). Membrane more permeable to K⁺ (K⁺ leak channels) — K⁺ diffuses out, leaving negative charges inside.',opts:['Resting potential is +70 mV; maintained by K⁺/Cl⁻ ATPase pumping 3K⁺ in and 2Cl⁻ out','Resting potential is –70 mV maintained entirely by passive diffusion of Cl⁻ ions into the cell','Na⁺/K⁺ pump moves 2Na⁺ in and 3K⁺ out using ATP to maintain resting potential']},
+{q:'Describe an action potential.',a:'Stimulus → threshold → Na⁺ channels open → Na⁺ rushes in → depolarisation (+40 mV). Na⁺ channels inactivate → K⁺ channels open → K⁺ rushes out → repolarisation. K⁺ channels slow to close → hyperpolarisation. Na⁺/K⁺ pump restores resting potential.',opts:['K⁺ rushes in during depolarisation; Na⁺ rushes out during repolarisation','Depolarisation occurs when Cl⁻ channels open; hyperpolarisation when Na⁺ channels open again','Action potential peak reaches –40 mV; resting potential restored by Cl⁻ pumping']},
+{q:'What is the role of insulin and glucagon in blood glucose regulation?',a:'High blood glucose → β cells release insulin → stimulates glucose uptake (GLUT4), glycogenesis. Low blood glucose → α cells release glucagon → stimulates glycogenolysis and gluconeogenesis.',opts:['Glucagon stimulates glycogenesis; insulin stimulates glycogenolysis','Insulin is released when blood glucose is low; glucagon released when glucose is high','Both insulin and glucagon are released simultaneously to maintain blood glucose']},
+{q:'Describe synaptic transmission.',a:'AP reaches presynaptic membrane → Ca²⁺ channels open → Ca²⁺ enters → synaptic vesicles fuse (exocytosis) → neurotransmitter released into cleft → diffuses → binds to postsynaptic receptors → ion channels open → EPSP or IPSP. NT broken down or re-uptake.',opts:['Electrical synapses use neurotransmitters; chemical synapses use direct ion flow','Na⁺ influx into presynaptic terminal triggers vesicle exocytosis','Neurotransmitter diffuses back to presynaptic terminal to trigger another AP directly']}
+]},
+{id:'bio-rp',sec:'All Papers',n:'Required Practicals',i:'🧪',cards:[
+{q:'Describe the practical to investigate osmosis in potato tissue.',a:'Cut potato cylinders (same length/diameter). Place in solutions of different sucrose concentrations (0–1 mol dm⁻³). Measure % change in mass before and after. Plot % change vs concentration. Where line crosses x-axis = isotonic point.',opts:['Add Benedict\'s reagent to detect sucrose remaining in potato cylinders','Boil potato cylinders in each concentration and measure gas production','Crush potato and centrifuge; measure absorbance of supernatant at each concentration']},
+{q:'Describe the beetroot membrane permeability practical.',a:'Cut identical beetroot discs. Rinse well. Place in water at different temperatures (0–80°C). Time: 30 min. Remove discs. Measure absorbance of solution by colorimetry (red betalain pigment leaks). Higher absorbance = more permeable membrane.',opts:['Measure mass of beetroot before and after — greater mass loss = greater membrane damage','Add biuret reagent to the solution — purple colour indicates protein leakage','Measure pH of solution — lower pH indicates increased permeability']}
+]}
+],
+chem:[
+{id:'ch-1',sec:'Paper 1',n:'Atomic Structure & Mass Spec',i:'⚛️',cards:[
+{q:'Describe how a TOF mass spectrometer works.',a:'(1) Ionisation: ESI (electrospray — gain H⁺) or EI (electron bombardment — M⁺ formed). (2) Acceleration: ions accelerated by electric field — same KE. (3) Ion drift: lighter ions travel faster (KE = ½mv²). (4) Detection: time to reach detector → m/z calculated.',opts:['(1) Heating; (2) Magnetic deflection; (3) Ion cooling; (4) Counting by Geiger detector','(1) X-ray bombardment; (2) Ion deceleration; (3) Velocity filtering; (4) Mass by gravity','(1) UV ionisation; (2) Ion separation by charge; (3) Drift; (4) Detection by absorbance']},
+{q:'How do you calculate relative atomic mass from a mass spectrum?',a:'Ar = [(%abundance of isotope 1 × mass 1) + (%abundance of isotope 2 × mass 2) + ...] ÷ 100. E.g. chlorine: 75% ³⁵Cl, 25% ³⁷Cl → Ar = (75×35 + 25×37)/100 = 35.5.',opts:['Ar = sum of all isotope masses ÷ number of isotopes','Ar = mass of most abundant isotope × its percentage abundance','Ar = highest m/z value in the mass spectrum']}
+]},
+{id:'ch-2',sec:'Paper 1',n:'Electronic Structure',i:'🔵',cards:[
+{q:'Write the electron configurations of Ca and Fe.',a:'Ca (Z=20): 1s²2s²2p⁶3s²3p⁶4s². Fe (Z=26): 1s²2s²2p⁶3s²3p⁶3d⁶4s². Note: 4s fills before 3d.',opts:['Ca: 1s²2s²2p⁶3s²3p⁶3d²; Fe: 1s²2s²2p⁶3s²3p⁶4s²4d⁶','Ca: 1s²2s²2p⁶3s²3p⁴4s⁴; Fe: 1s²2s²2p⁶3s²3p⁶3d⁸','Ca: [Ar]4s¹3d¹; Fe: [Ar]3d⁵4s³']},
+{q:'Write the electron configuration of Fe²⁺ and Fe³⁺.',a:'Fe: [Ar]3d⁶4s². Fe²⁺: [Ar]3d⁶ (4s electrons removed first). Fe³⁺: [Ar]3d⁵. Note: 4s electrons removed before 3d when forming transition metal ions.',opts:['Fe²⁺: [Ar]3d⁴4s²; Fe³⁺: [Ar]3d³4s²','Fe²⁺: [Ar]3d⁵4s¹; Fe³⁺: [Ar]3d⁵4s⁰','Fe²⁺: [Ar]4s²3d⁴; remove 3d electrons first to form ions']},
+{q:'What is the first ionisation energy and what factors affect it?',a:'Energy to remove 1 mol of electrons from 1 mol of gaseous atoms: X(g) → X⁺(g) + e⁻. Factors: nuclear charge (↑ → ↑ IE), atomic radius (↑ → ↓ IE), shielding (↑ → ↓ IE).',opts:['Energy to remove all electrons from one mole of gaseous atoms','Energy to add one electron to one mole of gaseous atoms','Energy to remove one electron from a solid sample of element at 25°C']}
+]},
+{id:'ch-3',sec:'Paper 1',n:'Bonding & Structure',i:'🔗',cards:[
+{q:'How do you predict molecular shape using VSEPR?',a:'Electron pairs repel. LP–LP > LP–BP > BP–BP. 2BP: linear 180°. 3BP: trigonal planar 120°. 4BP: tetrahedral 109.5°. 3BP+1LP: trigonal pyramidal 107°. 2BP+2LP: bent 104.5°. 6BP: octahedral 90°.',opts:['Lone pairs occupy less space than bond pairs and increase bond angles','4 bond pairs give 90°; 6 bond pairs give 109.5°','VSEPR predicts shapes based on the number of atoms only, not lone pairs']},
+{q:'What conditions are required for hydrogen bonding?',a:'H must be covalently bonded to N, O, or F (highly electronegative → very polar X–H bond). That H interacts with a lone pair on N, O, or F of another molecule. Stronger than London/dipole-dipole but weaker than covalent bonds.',opts:['Any H–X bond can form hydrogen bonds if X is in period 2','H-bonds form between any two polar molecules regardless of which atoms are present','Hydrogen bonds form between H and any halogen including Cl and Br']},
+{q:'Compare diamond, graphite, and graphene.',a:'Diamond: 4 covalent bonds/C, tetrahedral, very hard, insulator, very high MP. Graphite: layers of hexagonal rings (3 bonds/C), 1 delocalised e⁻/C → conducts, soft. Graphene: single layer of graphite, extremely strong, conducts.',opts:['Diamond conducts electricity due to 4 delocalised electrons per carbon','Graphite is harder than diamond because its layers are held by covalent bonds','Graphene consists of a 3D network identical in structure to diamond']},
+{q:'What intermolecular forces exist? Rank their relative strengths.',a:'Weakest → strongest: London (dispersion) forces < permanent dipole–dipole < hydrogen bonds. London: all molecules, induced temporary dipoles (larger molecule/more electrons → stronger). H-bond: H bonded to N, O, or F.',opts:['H-bonds are the weakest; London forces are the strongest intermolecular forces','Hydrogen bonds are stronger than all covalent bonds in the same molecule','London forces only exist between ions; dipole-dipole forces exist in non-polar molecules']},
+{q:'Predict the shape and bond angle of NH₂⁻.',a:'N has 5 valence electrons. NH₂⁻ = N with 2 bonding pairs + 2 lone pairs. Shape: bent/V-shaped. Bond angle: ~104.5° (slightly less due to 2 lone pairs).',opts:['NH₂⁻ is linear with a bond angle of 180°','NH₂⁻ is trigonal planar with a bond angle of 120°','NH₂⁻ has a tetrahedral shape with a bond angle of 109.5°']}
+]},
+{id:'ch-4',sec:'Paper 1',n:'Energetics',i:'🔥',cards:[
+{q:'Draw a Born-Haber cycle for NaCl and identify all the steps.',a:'Steps: (1) Atomisation of Na: Na(s)→Na(g). (2) Atomisation of Cl: ½Cl₂(g)→Cl(g). (3) 1st IE of Na: Na(g)→Na⁺(g)+e⁻. (4) 1st EA of Cl: Cl(g)+e⁻→Cl⁻(g). (5) Lattice enthalpy: Na⁺(g)+Cl⁻(g)→NaCl(s). Sum = ΔHf°.',opts:['Born-Haber cycle only includes ionisation energy and lattice enthalpy','Steps: dissolution, hydration, bond enthalpy, lattice formation','Born-Haber cycles are used to calculate bond dissociation enthalpies only']},
+{q:'Define lattice enthalpy and what affects its magnitude.',a:'Energy released when 1 mole of ionic lattice is formed from its gaseous ions. Always exothermic. More negative with: higher ionic charge (stronger attraction), smaller ionic radius (ions closer together).',opts:['Lattice enthalpy is endothermic; more positive value means stronger lattice','Larger ionic radius → larger lattice enthalpy','Lattice enthalpy decreases (less negative) as ionic charge increases']},
+{q:'Define Gibbs free energy (ΔG) and state when a reaction is spontaneous.',a:'ΔG = ΔH − TΔS. Reaction is spontaneous (feasible) when ΔG < 0. At equilibrium ΔG = 0. If ΔH negative + ΔS positive → spontaneous at all T.',opts:['ΔG = ΔH + TΔS; spontaneous when ΔG > 0','ΔG = ΔS − TΔH; reaction is spontaneous when ΔG = 0','Gibbs free energy only applies to reactions at constant volume and is always positive']},
+{q:'What is the enthalpy of hydration and solution?',a:'ΔHhyd: enthalpy change when 1 mole of gaseous ions is hydrated. Always exothermic. ΔHsol = −ΔHlat + ΔHhyd(cation) + ΔHhyd(anion). Can be +ve or −ve.',opts:['ΔHsol = ΔHlat + ΔHhyd; hydration enthalpy is always endothermic','ΔHhyd is the energy needed to break the ionic lattice before dissolving','ΔHsol = ΔHhyd(cation) − ΔHhyd(anion); lattice enthalpy not included']}
+]},
+{id:'ch-5',sec:'Paper 2',n:'Kinetics & Rate Equations',i:'📈',cards:[
+{q:'How do you determine the order of a reaction from initial rate data?',a:'Compare experiments where only one concentration changes. If [A] doubles and rate doubles → first order. If [A] doubles and rate quadruples → second order. If [A] changes and rate unchanged → zero order.',opts:['Order is determined by measuring the time for reaction to complete at different temperatures','If doubling [A] doubles the rate, the order with respect to A is second order','Order is found by comparing concentrations at equilibrium']},
+{q:'What are the units of k for zero, first, and second order reactions?',a:'Zero order: mol dm⁻³ s⁻¹. First order: s⁻¹. Second order: mol⁻¹ dm³ s⁻¹. Derived from rate = k[A]^n: k = rate/[A]^n.',opts:['Zero: s⁻¹; First: mol dm⁻³ s⁻¹; Second: mol⁻² dm⁶ s⁻¹','All orders have units of mol dm⁻³ s⁻¹','Second order: s⁻¹; first order: mol dm⁻³ s⁻¹; zero order: no units']},
+{q:'What is the Arrhenius equation and what does it tell us?',a:'k = Ae^(−Ea/RT). As T increases → more molecules have E ≥ Ea → k increases → rate increases. ln k = ln A − Ea/RT: plot ln k vs 1/T gives gradient = −Ea/R.',opts:['k = Ae^(+Ea/RT); rate constant decreases as temperature increases','Arrhenius equation shows rate constant is inversely proportional to temperature','k = A/(Ea + RT); the pre-exponential factor A equals the activation energy at 298K']}
+]},
+{id:'ch-6',sec:'Paper 1',n:'Chemical Equilibria',i:'⚖️',cards:[
+{q:'How does temperature affect equilibrium position and K?',a:'Increasing T shifts equilibrium in the endothermic direction. K changes with temperature. Catalyst does NOT affect K or equilibrium position.',opts:['Temperature change only affects rate; K and equilibrium position are unaffected','Increasing temperature always increases K regardless of reaction enthalpy','Adding a catalyst increases K because it lowers the activation energy of the forward reaction']},
+{q:'Write the Kc expression for: aA + bB ⇌ cC + dD.',a:'Kc = [C]^c [D]^d / [A]^a [B]^b. Pure solids and liquids are omitted from the expression. [X] means equilibrium concentration in mol dm⁻³.',opts:['Kc = [A]^a[B]^b / [C]^c[D]^d (reactants over products)','Kc = [C][D] / [A][B] regardless of stoichiometric coefficients','Kc includes concentrations of solid reactants']},
+{q:'How do you calculate mole fraction and partial pressure?',a:'Mole fraction of A: χ_A = moles of A / total moles. Partial pressure of A: pA = χ_A × total pressure. Sum of all mole fractions = 1.',opts:['Partial pressure = moles of A × total pressure (without dividing by total moles)','Mole fraction = mass of A / total mass; partial pressure = mole fraction × R × T','Partial pressure = concentration × volume for each gaseous component']}
+]},
+{id:'ch-7',sec:'Paper 2',n:'Acids, Bases & pH',i:'🧪',cards:[
+{q:'How do you calculate the pH of a weak acid?',a:'[H⁺] = √(Ka × [HA]) (assuming [HA] >> [H⁺]). E.g. 0.10 mol dm⁻³ ethanoic acid (Ka = 1.74 × 10⁻⁵): [H⁺] = √(1.74 × 10⁻⁶) = 1.32 × 10⁻³. pH = −log(1.32 × 10⁻³) = 2.88.',opts:['pH = −log(Ka × [HA]) = −log(1.74 × 10⁻⁶) = 5.76','pH = [H⁺]/Ka = 0.10/(1.74 × 10⁻⁵) = 5.75','pH = Ka/[HA] = 1.74 × 10⁻⁴; take negative log = 3.76']},
+{q:'What is a buffer solution and how does it work?',a:'Resists pH change on addition of small amounts of acid or alkali. Weak acid (HA) + conjugate base (A⁻). Add acid: H⁺ + A⁻ → HA. Add alkali: OH⁻ + HA → A⁻ + H₂O. pH barely changes.',opts:['Buffer completely neutralises all added acid or base with no pH change','Buffer works because it contains a strong acid and strong base in equal proportions','A buffer uses an insoluble precipitate to absorb any added H⁺ or OH⁻ ions']},
+{q:'Define the ionic product of water (Kw). What is its value at 25°C?',a:'Kw = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴ mol² dm⁻⁶ at 25°C. Pure water: [H⁺] = [OH⁻] = 1.0 × 10⁻⁷ → pH = 7. Kw increases with temperature → neutral pH decreases below 7 at higher T (but still neutral).',opts:['Kw = [H₂O]/[H⁺][OH⁻] = 1.0 × 10⁻¹⁴ at all temperatures','Kw = [H⁺]²; pure water has [H⁺] = [OH⁻] = 1.0 × 10⁻⁷ only at pH 7','Kw is constant at all temperatures; neutral pH is always 7']}
+]},
+{id:'ch-8',sec:'Paper 1',n:'Electrode Potential & Cells',i:'⚡',cards:[
+{q:'How do you calculate the EMF of an electrochemical cell?',a:'E°cell = E°cathode − E°anode = E°(more positive) − E°(less positive). The half-cell with more positive E° is the cathode (reduction). The less positive is the anode (oxidation). Cell is spontaneous if E°cell > 0.',opts:['E°cell = E°anode − E°cathode; spontaneous if E°cell < 0','E°cell = E°cathode + E°anode; always positive for a spontaneous reaction','E°cell = E°anode/E°cathode; must be greater than 1 for spontaneous reaction']},
+{q:'For Zn²⁺/Zn (E° = −0.76V) and Cu²⁺/Cu (E° = +0.34V), calculate E°cell.',a:'E°cell = +0.34 − (−0.76) = +1.10 V. Cu²⁺/Cu is cathode (reduction): Cu²⁺ + 2e⁻ → Cu. Zn is anode (oxidation): Zn → Zn²⁺ + 2e⁻. Overall: Zn + Cu²⁺ → Zn²⁺ + Cu.',opts:['E°cell = −0.76 − 0.34 = −1.10V; Zn is cathode; Cu is anode','E°cell = 0.34 + (−0.76) = −0.42V; Cu is anode; Zn is cathode','E°cell = 0.34 × (−0.76) = −0.26V; the cell is non-spontaneous']},
+{q:'What do electrode potentials tell us about oxidising/reducing agents?',a:'More positive E°: stronger oxidising agent (gains electrons more readily). More negative E°: stronger reducing agent (loses electrons more readily). If E°cell > 0, reaction is feasible thermodynamically.',opts:['More negative E° = stronger oxidising agent; more positive E° = stronger reducing agent','Species with E° = 0V are the best oxidising agents','All reactions with E°cell < 0 are feasible; E°cell > 0 are not feasible']}
+]},
+{id:'ch-9',sec:'Paper 1',n:'Transition Metals',i:'🔵',cards:[
+{q:'Define a transition metal (AQA definition).',a:'An element that forms at least one stable ion with an incomplete d subshell. Sc (only forms Sc³⁺: [Ar]) and Zn (only forms Zn²⁺: [Ar]3d¹⁰) are NOT transition metals by this definition.',opts:['Any element in the d-block of the periodic table, including Sc and Zn','An element with a partially filled d subshell in its ground state atomic form','Any metal that can form coloured compounds in aqueous solution']},
+{q:'Why are transition metal complexes coloured?',a:'Ligands split the 3d orbitals into two energy levels (crystal field splitting). A photon of visible light is absorbed when an electron jumps from lower to higher d orbital. Complementary colour is transmitted. Different ligands → different splitting → different colour.',opts:['Colour arises because d-electrons emit light as they fall to lower energy levels spontaneously','Transition metal ions absorb UV radiation; visible colour is emitted as fluorescence','Colour is caused by the metal ion releasing electrons, which produce visible photons']},
+{q:'What observations when NaOH(aq) is added to Fe²⁺, Fe³⁺, Cu²⁺, Co²⁺?',a:'Fe²⁺: green ppt (Fe(OH)₂) → turns rusty brown on standing. Fe³⁺: orange-brown ppt (Fe(OH)₃). Cu²⁺: pale blue ppt (Cu(OH)₂). Co²⁺: pink/blue ppt (Co(OH)₂). None dissolve in excess NaOH.',opts:['Cu²⁺ gives a green precipitate; Fe³⁺ gives a blue precipitate with NaOH','Fe²⁺ gives an orange precipitate immediately; Fe³⁺ gives a green precipitate','All transition metal hydroxides dissolve in excess NaOH']},
+{q:'What happens when excess NH₃(aq) is added to Cu²⁺ and Co²⁺?',a:'Cu²⁺: pale blue Cu(OH)₂ ppt first, then dissolves in excess NH₃ → deep blue [Cu(NH₃)₄(H₂O)₂]²⁺. Co²⁺: pink ppt (Co(OH)₂), dissolves in excess → straw [Co(NH₃)₆]²⁺, oxidises in air → brown [Co(NH₃)₆]³⁺.',opts:['Cu²⁺ with excess NH₃ gives pale blue precipitate that does not dissolve','Co²⁺ with excess NH₃ gives a deep blue precipitate that remains insoluble','Cu²⁺ with excess NH₃ forms a green solution; Co²⁺ forms a colourless complex']},
+{q:'Describe the reactions of Cr³⁺ with NaOH and with excess NaOH.',a:'Cr³⁺ + 3OH⁻ → Cr(OH)₃ (grey-green precipitate). With excess NaOH: Cr(OH)₃ dissolves → green [Cr(OH)₄]⁻. Cr(OH)₃ is amphoteric. Fe(OH)₃ does NOT dissolve in excess NaOH.',opts:['Cr³⁺ with NaOH gives blue precipitate that turns green in excess','Cr(OH)₃ precipitate is yellow and dissolves in dilute NaOH','Cr³⁺ does not react with NaOH; only Fe³⁺ forms a precipitate with OH⁻']},
+{q:'What is a multidentate ligand? Give examples and state the chelate effect.',a:'Ligand with more than one lone pair available for coordination. EDTA⁴⁻: hexadentate. 1,2-diaminoethane (en): bidentate. Chelate effect: polydentate ligands form more stable complexes (entropy increase on replacing monodentate ligands).',opts:['Multidentate ligands have multiple negative charges; EDTA has 6+ charge','The chelate effect stabilises complexes by reducing entropy to zero','Bidentate ligands are weaker than monodentate because they displace two water molecules']}
+]},
+{id:'ch-10',sec:'Paper 1',n:'Period 3 & Groups 2/7',i:'📊',cards:[
+{q:'Describe the reactions of Group 2 elements with water.',a:'Ca/Sr/Ba react vigorously: M + 2H₂O → M(OH)₂ + H₂. Mg reacts slowly. Be barely reacts. Solubility of hydroxides increases down group.',opts:['Group 2 elements all react identically with water; solubility decreases down group','Mg reacts violently with cold water; Be reacts readily with dilute acid','MgSO₄ is insoluble; CaSO₄ is slightly soluble; BaSO₄ is very soluble']},
+{q:'Describe the halide ion tests using acidified AgNO₃.',a:'Add dilute HNO₃ then AgNO₃(aq). Cl⁻: white AgCl ppt, dissolves in dilute NH₃. Br⁻: cream AgBr ppt, dissolves in conc NH₃. I⁻: yellow AgI ppt, insoluble in conc NH₃.',opts:['Cl⁻: yellow precipitate; Br⁻: white precipitate; I⁻: cream precipitate','All halides give white precipitates; distinguished by solubility in water','Cl⁻ precipitate is insoluble in all concentrations of NH₃']},
+{q:'Describe the reactions of chlorine with cold and hot NaOH.',a:'Cold dilute NaOH: Cl₂ + 2NaOH → NaCl + NaOCl + H₂O (bleach). Disproportionation: Cl goes 0 → −1 and +1. Hot conc NaOH: 3Cl₂ + 6NaOH → 5NaCl + NaClO₃ + 3H₂O.',opts:['Cold NaOH: Cl₂ + 2NaOH → NaCl + NaOH₂ + H₂O; Cl remains at 0','Hot NaOH: Cl₂ + NaOH → NaClO₄ + HCl; perchlorate is the product','Cold NaOH: Cl₂ + 2NaOH → 2NaCl + O₂ + H₂O; both Cl atoms become −1']}
+]},
+{id:'ch-11',sec:'Paper 2',n:'Organic Mechanisms',i:'🔬',cards:[
+{q:'Describe free radical substitution for CH₄ + Cl₂.',a:'Initiation: Cl₂ → 2Cl• (UV light, homolytic fission). Propagation: Cl• + CH₄ → •CH₃ + HCl; •CH₃ + Cl₂ → CH₃Cl + Cl•. Termination: any two radicals combine.',opts:['FRS has only two stages: initiation and termination; no propagation','In FRS, the attacking species is a nucleophile that donates electrons to break the C–Cl bond','Termination produces radicals; propagation is the step where the reaction stops']},
+{q:'State Markovnikov\'s rule and explain it mechanistically.',a:'When HX adds to an unsymmetrical alkene, H adds to the carbon with more H atoms (producing the more stable, more substituted carbocation). E.g. propene + HBr → 2-bromopropane (secondary carbocation more stable than primary).',opts:['H adds to the carbon with fewer H atoms, forming the less substituted product','Markovnikov\'s rule only applies to symmetrical alkenes','HX adds with X on the carbon bearing more H atoms, forming a primary carbocation']},
+{q:'Describe the nitration of benzene.',a:'Benzene + conc HNO₃ + conc H₂SO₄, <55°C. H₂SO₄ protonates HNO₃ → NO₂⁺ (nitronium ion). NO₂⁺ attacks benzene ring → arenium ion (loses H⁺) → nitrobenzene.',opts:['Nitration uses dilute HNO₃ alone at 100°C; no H₂SO₄ catalyst required','The electrophile in nitration is NO₃⁻ which attacks the benzene ring directly','Nitration of benzene proceeds via a radical mechanism']}
+]},
+{id:'ch-12',sec:'Paper 2',n:'Organic Functional Groups',i:'🧬',cards:[
+{q:'How do you distinguish between aldehydes and ketones?',a:'(1) Tollens\' reagent (ammoniacal AgNO₃): aldehyde → silver mirror. Ketone → no reaction. (2) Fehling\'s solution: aldehyde → brick-red Cu₂O precipitate. Ketone → no reaction.',opts:['2,4-DNPH distinguishes aldehydes from ketones based on precipitate colour','Bromine water decolourises with aldehydes but not ketones','Acidic dichromate distinguishes: aldehyde gives no colour change; ketone turns green']},
+{q:'What is optical isomerism? What conditions are required?',a:'Non-superimposable mirror images (enantiomers) due to a chiral centre — a carbon bonded to 4 different groups (sp³). Rotate plane-polarised light in opposite directions. A racemic mixture (50:50) shows no net rotation.',opts:['Optical isomers require a C=C double bond with different groups on each carbon','Optical isomerism arises when a molecule has an axis of symmetry and 4 identical groups','Enantiomers are superimposable mirror images']},
+{q:'Describe the IR spectroscopy absorption peaks for key functional groups.',a:'O–H (alcohol): broad ~2500–3300 cm⁻¹. C=O (ester): ~1735 cm⁻¹. C=O (ketone): ~1715 cm⁻¹. C=O (amide): ~1670 cm⁻¹. Fingerprint region: 500–1500 cm⁻¹ (unique pattern).',opts:['C=O appears at 2500 cm⁻¹; O–H appears at 1700 cm⁻¹ in all functional groups','Alcohol O–H gives a sharp peak at 3300 cm⁻¹; carboxylic acid O–H gives a sharp peak at 1200 cm⁻¹','C=C double bond appears at 1735 cm⁻¹; N–H appears at 1200–1300 cm⁻¹']},
+{q:'What is ¹H NMR? How do you interpret chemical shifts and splitting?',a:'Chemical shift (δ/ppm): identifies type of H. Integration: area ∝ number of H. Splitting: (n+1) rule — n equivalent H on adjacent C gives n+1 peaks. TMS = reference (δ = 0). Key shifts: CH₃ ~0.9, –CHO ~9–10, –COOH ~10–12.',opts:['Splitting pattern is n rule (not n+1); triplet means 3 H atoms on the same carbon','Chemical shift tells you the number of H atoms; integration tells you the environment','TMS reference peak appears at δ = 10 ppm; aldehyde protons appear at δ = 0 ppm']}
+]},
+{id:'ch-13',sec:'Paper 2',n:'Chromatography & Synthesis',i:'🔬',cards:[
+{q:'What is TLC? How do you calculate Rf?',a:'Stationary phase: silica/alumina. Mobile phase: solvent rises up plate. More polar compound → stronger attraction to stationary phase → smaller Rf. Rf = distance travelled by compound ÷ distance travelled by solvent front.',opts:['Rf = distance by solvent ÷ distance by compound; values always >1','In TLC, more polar compounds travel further up the plate and have higher Rf values','Rf = (distance by compound)² ÷ distance by solvent; values can be negative']},
+{q:'How is phenylamine synthesised from benzene?',a:'Step 1: Nitration. Benzene + conc HNO₃/conc H₂SO₄, <55°C → nitrobenzene. Step 2: Reduction. Nitrobenzene + Sn + conc HCl, reflux → phenylammonium salt. Step 3: Basify with NaOH → phenylamine.',opts:['Phenylamine is made by reacting benzene directly with ammonia gas under high pressure','Nitrobenzene is reduced using LiAlH₄ in dry ether; no HCl is required','Benzene is reacted with NH₃ in the presence of UV light to form phenylamine directly']}
+]}
+],
+econ:[
+{id:'ec-1',sec:'Theme 1',n:'Demand, Supply & Elasticities',i:'📊',cards:[
+{q:'Define PED and state its formula.',a:'PED = % change in quantity demanded ÷ % change in price. Always negative. Elastic: |PED| > 1. Inelastic: |PED| < 1. Unit elastic: |PED| = 1.',opts:['PED = % change in price ÷ % change in quantity demanded','PED is always positive; values above 1 indicate inelastic demand','PED = absolute change in Qd ÷ absolute change in price']},
+{q:'What factors determine PED? (SPLAT)',a:'Substitutes (more close substitutes → more elastic). Proportion of income (higher % → more elastic). Luxury vs necessity (luxury → elastic; necessity → inelastic). Addictive goods (more inelastic). Time (longer → more elastic).',opts:['More substitutes → more inelastic; luxury goods → more inelastic','Addictive goods are highly elastic; necessities are highly elastic','Proportion of income has no effect on PED; only substitutes matter']},
+{q:'What is YED? Distinguish normal and inferior goods.',a:'YED = % change in Qd ÷ % change in income. Normal goods: YED > 0. Inferior goods: YED < 0 (demand falls as income rises). Luxury goods: YED > 1. Necessities: 0 < YED < 1.',opts:['Inferior goods have YED > 1; normal goods have YED between 0 and 1','YED = % change in price ÷ % change in income; normal goods have YED < 0','All goods with YED > 0 are inferior; only goods with YED < 0 are normal']},
+{q:'What is XED? Distinguish substitutes and complements.',a:'XED = % change in Qd of good A ÷ % change in price of good B. Substitutes: XED > 0. Complements: XED < 0. Unrelated: XED = 0.',opts:['Complements have XED > 0; substitutes have XED < 0','XED = % change in Qd of A ÷ % change in Qd of B','XED for substitutes is always negative; XED for complements is always positive']},
+{q:'How do PED and PES determine the incidence of a specific tax?',a:'If demand is inelastic relative to supply: most tax falls on consumer. If supply is inelastic relative to demand: most tax falls on producer. The less elastic side bears more of the burden.',opts:['All of a specific tax is always borne by consumers regardless of elasticity','Producers always bear the full burden of a specific tax','The more elastic side bears more of the tax burden']}
+]},
+{id:'ec-2',sec:'Theme 1',n:'Market Failure & Government Intervention',i:'💹',cards:[
+{q:'Define market failure and state the main types.',a:'When the free market fails to allocate resources efficiently, leading to a welfare loss. Types: externalities (positive/negative), public goods (non-excludable, non-rival), information failure (asymmetric), monopoly power, merit/demerit goods.',opts:['Market failure only occurs when price is set above the equilibrium price','Market failure is when firms make abnormal profit','Market failure only applies to public goods']},
+{q:'What is a negative externality of production?',a:'MSC > MPC. Supply is based on MPC → overproduction (Q_market > Q_optimal). E.g. factory pollution. Creates deadweight welfare loss triangle.',opts:['MSB > MPC, leading to underproduction','In negative externality of production, demand shifts left','Negative externalities of consumption cause underproduction']},
+{q:'What is a public good? Why does the free market under-provide it?',a:'Non-excludable (cannot prevent non-payers from consuming) and non-rival (one person\'s consumption doesn\'t reduce availability for others). Free-rider problem → no incentive to pay → no private profit → market fails to provide. E.g. national defence, street lighting.',opts:['Public goods are provided by government because they are too expensive for private firms','Public goods are excludable but non-rival','National parks and schools are public goods because they are funded by taxation']},
+{q:'What is asymmetric information? Give examples.',a:'When one party in a transaction has more/better information. Adverse selection: before transaction (e.g. used car market — seller knows car quality, buyer doesn\'t → lemons problem). Moral hazard: after transaction (e.g. insurance — insured takes more risk).',opts:['Asymmetric information only occurs in labour markets','Moral hazard occurs before a transaction; adverse selection occurs after','Adverse selection refers to government choosing the wrong policy']},
+{q:'Evaluate the effectiveness of a carbon tax.',a:'Advantages: internalises externality, price mechanism, raises revenue, incentivises green tech. Disadvantages: hard to measure MSC accurately, regressive (burden on low-income), businesses may relocate (carbon leakage), time lags in changing behaviour.',opts:['Carbon taxes are always more effective than regulation','Carbon taxes have no disadvantages if set at the exact marginal external cost','Carbon taxes only work for goods with perfectly inelastic demand curves']}
+]},
+{id:'ec-3',sec:'Theme 2',n:'National & International Economy',i:'🌍',cards:[
+{q:'What are the four components of AD? State the formula.',a:'AD = C + I + G + (X – M). C = consumer expenditure. I = investment. G = government spending. X = exports. M = imports.',opts:['AD = C + I + G + M; exports are subtracted from AD','AD = C + S + G + X; saving is a component of aggregate demand','AD = C + I + (G − T) + X; taxation is explicitly subtracted']},
+{q:'What is the multiplier effect?',a:'An initial injection leads to a larger final change in national income. Multiplier (k) = 1/(1−MPC) = 1/MWD. Higher MPC → larger multiplier. Leakages: saving, taxation, imports.',opts:['Multiplier = 1/MPC; higher withdrawal rates lead to a larger multiplier','Multiplier = ΔIncome/ΔInjection; the multiplier is always greater than 10','Multiplier effect means each increase in income leads to a smaller increase in spending']},
+{q:'What is the difference between demand-pull and cost-push inflation?',a:'Demand-pull: AD rises faster than productive capacity → price level pulled up (rightward AD shift). Cost-push: increase in production costs → SRAS shifts left → stagflation (higher prices + lower output).',opts:['Cost-push inflation is caused by excess consumer spending; demand-pull by rising wages','Demand-pull inflation always leads to lower output; cost-push always increases output','Both demand-pull and cost-push shift the AD curve; AS is unaffected by either']},
+{q:'State and explain comparative advantage.',a:'A country should specialise in the good where it has the lowest opportunity cost. By specialising and trading, both countries can consume beyond their production possibility frontier.',opts:['Comparative advantage means a country specialises where it has the lowest absolute cost','Countries only benefit from trade if they have absolute advantage in at least one good','Comparative advantage only applies when countries have identical factor endowments']}
+]},
+{id:'ec-4',sec:'Theme 3',n:'Business Behaviour & Market Structure',i:'🏭',cards:[
+{q:'Under profit maximisation, state the rule and explain why MC = MR.',a:'Profit is maximised at Q where MC = MR. If MC < MR: producing more adds to profit. If MC > MR: producing more reduces profit. Under monopoly, MR < AR (downward-sloping demand).',opts:['Profit is maximised where total revenue is maximised (MR = 0)','Profit maximisation occurs where AC = AR; MC = MR is the rule for revenue maximisation','Under all market structures, MR = P; firms maximise profit where P = MC']},
+{q:'Compare perfect competition and monopoly in terms of efficiency.',a:'PC: P = MC (allocatively efficient), P = min AC (productively efficient), normal profit in long run. Monopoly: P > MC (allocatively inefficient), P > min AC (productively inefficient), persistent supernormal profit, DWL.',opts:['In perfect competition, firms earn supernormal profit in the long run','Monopoly is allocatively efficient because it can set price equal to MC','In perfect competition, P > MC in the long run due to market power']},
+{q:'What is price discrimination? State conditions required.',a:'Charging different prices to different consumers for the same product. Requires: market segmentation (separate groups), no resale/arbitrage, different price elasticities in each segment. 1st degree: charge each consumer their maximum willingness to pay.',opts:['Price discrimination only applies to second-degree (bulk discount) pricing','1st degree price discrimination requires identical consumers with the same willingness to pay','Price discrimination requires all consumers to have perfectly elastic demand']},
+{q:'What are productive and allocative efficiency?',a:'Productive: producing at minimum average cost (on the PPF). Allocative: P = MC (price reflects marginal cost, resources allocated to highest-value use). Dynamic efficiency: efficiency over time (innovation, R&D).',opts:['Productive efficiency means P = MC; allocative efficiency means AC is minimised','Allocative efficiency occurs where MR = MC; productive efficiency where P = AC','Dynamic efficiency is the same as allocative efficiency']}
+]},
+{id:'ec-5',sec:'Theme 4',n:'Global Perspectives & Development',i:'🌐',cards:[
+{q:'What is the HDI? What are its components?',a:'Composite measure of development. Three dimensions: (1) Health: life expectancy at birth. (2) Education: mean years + expected years of schooling. (3) Living standards: GNI per capita (PPP). Each indexed 0–1; HDI = geometric mean of three indices.',opts:['HDI includes GDP per capita, unemployment rate, and infant mortality rate','HDI is calculated as the arithmetic mean of four indices including CO₂ emissions','HDI only measures income per capita']},
+{q:'Evaluate FDI as a source of economic development.',a:'Benefits: capital inflows, technology transfer, jobs, tax revenue, skills/training. Drawbacks: repatriation of profits, enclave economy, environmental costs, TNCs may exploit weak regulations, crowding out local firms.',opts:['FDI always leads to long-run development with no negative effects','FDI provides no benefits to developing countries','FDI only benefits developed nations; developing nations always experience net capital outflows']},
+{q:'What are the arguments for and against free trade?',a:'For: comparative advantage, lower prices for consumers, economies of scale, increased competition → efficiency. Against: infant industry protection, structural unemployment, strategic industries, beggar-thy-neighbour retaliation risk.',opts:['Free trade always reduces global output by forcing inefficient specialisation','The main argument against free trade is that it increases inflation in developed economies','Free trade is only beneficial for large developed economies']}
+]},
+{id:'ec-essay',sec:'All Papers',n:'Economics Essay Technique',i:'✍️',cards:[
+{q:'What does KAAE stand for and how should each part be developed?',a:'Knowledge: define key terms accurately. Analysis: build chain of reasoning, use diagrams. Application: use context/data from the question. Evaluation: weigh up, consider limitations, counter-arguments, short vs long run, depends on elasticity/context.',opts:['KAAE: Knowledge, Argument, Assumption, Evidence — no evaluation needed for 25-mark questions','KAAE: 2 marks for knowledge, 3 for analysis, 5 for application, 15 for evaluation','KAAE means each paragraph must start with a quote from the extract']},
+{q:'How should you structure a 25-mark evaluate question?',a:'Intro: define key terms, state thesis. Point 1: KAAE (argue FOR). Point 2: KAAE (argue FOR, different angle). Counter-point: KAAE (argue AGAINST). Conclusion: justified judgement — which side is stronger and why. 4–5 paragraphs.',opts:['Only one side of the argument should be presented in a 25-mark evaluate question','The conclusion should always favour government intervention in every 25-mark essay','Introduction must include a diagram; no diagram needed in any subsequent paragraph']},
+{q:'What makes a strong evaluative conclusion in Economics?',a:'(1) Revisit the question directly. (2) Weigh the balance — which argument is stronger and why. (3) Use conditionality: "depends on the elasticity of demand...", "in the short run vs long run...". (4) Reference data/context. (5) Reach a definitive judgement.',opts:['A strong conclusion always states both sides are equally valid with no judgement','The conclusion should introduce new arguments not covered in the main body','Strong conclusions are optional in 25-mark questions; they only affect 2 marks']}
+]}
+],
+exam:[
+{id:'ex-1',sec:'All Subjects',n:'Command Words',i:'📝',cards:[
+{q:'What does "State" require?',a:'"State" requires a brief factual answer with no explanation needed. Usually 1–2 marks. Just name/give the fact. Do not waste time explaining.',opts:['"State" requires a full explanation with a diagram; same as "describe"','"State" requires comparison of two things with similarities and differences','"State" questions are always worth 4+ marks and require at least two linked points']},
+{q:'What does "Describe" require? How does it differ from "Explain"?',a:'"Describe": say what you observe/what happens — factual, no mechanism needed. "Explain": give the reason/mechanism — say WHY something happens.',opts:['"Describe" and "Explain" are interchangeable; both require mechanisms and causes','"Describe" requires analysis of why a trend occurs; "Explain" only requires observations','"Describe" requires a comparison between two things; "Explain" requires a definition only']},
+{q:'What does "Evaluate" require?',a:'"Evaluate": make a judgement — weigh up evidence, pros and cons, state which is stronger with reasoning. Must reach a conclusion. Both sides required — but Evaluate demands a clear final judgement.',opts:['"Evaluate" only requires listing advantages; "Discuss" requires a full essay','Neither "Evaluate" nor "Discuss" requires a conclusion in A-level papers','"Evaluate" means describe; "Discuss" means explain — both are lower-order skills']},
+{q:'What does "Calculate" require? What must you always show?',a:'"Calculate": numerical answer required. Always show: (1) formula used, (2) correct substitution, (3) working (for method marks), (4) final answer with correct units. Check significant figures.',opts:['"Calculate" only requires the final answer — no working needed','Show formula but do not substitute values; examiners award marks for formula only','"Calculate" never requires units; only chemistry questions need units']}
+]},
+{id:'ex-2',sec:'All Subjects',n:'Timing & Strategy',i:'⏱️',cards:[
+{q:'How should you allocate time in an exam?',a:'Roughly 1 mark = 1 minute. For a 2-hour paper worth 91 marks: aim for ~1.2 min/mark, leaving 10–15 min for checking. Spend proportionally more time on higher-mark questions. Never spend 10 mins on a 2-mark question.',opts:['1 mark = 5 minutes; spend the most time on 1-mark questions as they are tricky','Allocate equal time to every question regardless of mark weighting','Never check your work; spend all available time writing new answers']},
+{q:'What is the "consequential error" (own figure rule) in calculations?',a:'If you make an error in step 1 but correctly carry that wrong answer through subsequent steps, you can still gain marks for subsequent correct method. Always show all working.',opts:['You lose all marks for a calculation if any step contains an error','Consequential error only applies in economics papers; biology and chemistry do not use it','You must recalculate from scratch if you spot an error; wrong carried values score 0']},
+{q:'What are the 6 rules for diagrams in science and economics exams?',a:'(1) Label all axes with quantity AND units. (2) Label all curves/lines. (3) Mark equilibrium point clearly. (4) Show shifts with arrows. (5) Draw neatly with ruler. (6) Diagrams should be large enough to read. Always link diagram to prose.',opts:['Diagrams never earn marks in isolation','Examiners do not check whether axes are labelled; only the shape of the curve matters','Only draw diagrams if explicitly told to by the question']}
+]},
+{id:'ex-3',sec:'Biology',n:'AQA Biology Exam Technique',i:'🧬',cards:[
+{q:'How do you answer a 6-mark "describe and explain" biology question to access Level 3?',a:'Level 3 (5–6): full mechanistic explanation, no gaps in reasoning, all key steps included, uses precise biological terminology. Structure: mechanism first → consequence → link to function/observation.',opts:['Level 3 requires only three bullet points with correct terminology','List all biology facts you know — more content always equals Level 3','Level 3 requires at least one diagram; without a diagram the maximum is Level 2']},
+{q:'How do you use the Student\'s t-test?',a:'(1) State H₀: no significant difference between means. (2) Calculate t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂). (3) Degrees of freedom: (n₁ + n₂ − 2). (4) Look up critical value at p = 0.05. (5) If t-calculated > t-critical: reject H₀.',opts:['t-test is used to test for correlation between two continuous variables','Student\'s t-test compares two standard deviations','If t-calculated < t-critical, reject the null hypothesis']}
+]},
+{id:'ex-4',sec:'Chemistry',n:'AQA Chemistry Exam Technique',i:'⚗️',cards:[
+{q:'How do you write a valid ionic equation?',a:'(1) Write full balanced molecular equation. (2) Split all soluble ionic compounds and strong acids into ions. Do NOT split: weak acids, precipitates, gases, water, solid metals. (3) Cancel spectator ions. (4) Check charges and atoms balance.',opts:['Split all compounds into ions including precipitates, gases, and weak acids','Spectator ions should be included in the ionic equation; never cancel them','Always include water as ions (H⁺ + OH⁻) in the ionic equation']},
+{q:'How do you correctly calculate the EMF of a cell?',a:'(1) Identify the half-cells. (2) Look up E° values. (3) Identify more positive E° = cathode (reduction). (4) E°cell = E°cathode − E°anode. (5) If E°cell > 0, reaction is feasible. (6) Write overall cell equation: balance electrons.',opts:['E°cell = E°anode − E°cathode; positive result means non-spontaneous','Always add E° values; a positive sum means one electrode is the cathode','E°cell = E°cathode + E°anode; if E°cell = 0 the reaction is spontaneous']}
+]}
+]
+};
+
+// ═══════════════════════════════════════════════════════════
+//  PART 4 — NOTES DATA
+// ═══════════════════════════════════════════════════════════
+const NOTES = {
+'bio-1':{title:'Biological Molecules',sections:[
+{h:'Carbohydrates',body:`<strong>Monosaccharides</strong> are the monomers. Alpha-glucose: –OH below C1. Beta-glucose: –OH above C1.\n\n<strong>Condensation reactions</strong> join monomers releasing H₂O → glycosidic bonds. <strong>Hydrolysis</strong> breaks them by adding H₂O.\n\n<strong>Starch</strong> = amylose (unbranched, α-1,4, helical) + amylopectin (branched, α-1,4 + α-1,6). Storage in plants.\n<strong>Glycogen</strong> = highly branched. Storage in animals. More branch points → faster glucose release.\n<strong>Cellulose</strong> = β-glucose, β-1,4 bonds. Straight chains → H-bonds → microfibrils → high tensile strength.`},
+{h:'Lipids',body:`<strong>Triglycerides</strong>: glycerol + 3 fatty acids via <strong>ester bonds</strong>. Saturated: no C=C, high MP. Unsaturated: C=C, kinked, low MP.\n\n<strong>Phospholipids</strong>: glycerol + 2 fatty acids + phosphate. Hydrophilic head + hydrophobic tails. Forms bilayer. Amphipathic.`},
+{h:'Proteins',body:`<strong>Primary</strong>: sequence of amino acids (peptide bonds).\n<strong>Secondary</strong>: α-helix or β-pleated sheet (H-bonds between backbone –C=O and –N–H).\n<strong>Tertiary</strong>: 3D fold — H-bonds, ionic bonds, disulfide bonds, hydrophobic interactions.\n<strong>Quaternary</strong>: 2+ polypeptide chains (e.g. haemoglobin: 2α + 2β).\n\n<strong>Globular</strong>: compact, soluble, metabolic. <strong>Fibrous</strong>: elongated, insoluble, structural.`},
+{h:'Food Tests',body:`<strong>Reducing sugars</strong>: Benedict\'s + heat → brick-red precipitate.\n<strong>Non-reducing sugars</strong>: Benedict\'s (negative) → HCl hydrolysis → neutralise → Benedict\'s again → brick-red.\n<strong>Starch</strong>: iodine solution → blue-black.\n<strong>Protein</strong>: biuret (NaOH + CuSO₄) → purple.\n<strong>Lipids</strong>: emulsion test (ethanol → water) → white emulsion.`}
+]},
+'bio-2':{title:'Cells',sections:[
+{h:'Prokaryotes vs Eukaryotes',body:`<strong>Prokaryotic</strong>: no membrane-bound nucleus, naked circular DNA, 70S ribosomes, no membrane-bound organelles, smaller (1–10 µm).\n<strong>Eukaryotic</strong>: membrane-bound nucleus, linear chromosomes, 80S ribosomes, membrane-bound organelles, larger (10–100 µm).`},
+{h:'Key Organelles',body:`<strong>RER</strong>: ribosomes + folded membranes → synthesis of secretory/membrane proteins.\n<strong>Golgi</strong>: modifies, packages, secretes proteins.\n<strong>Mitochondria</strong>: double membrane, cristae, matrix → aerobic respiration.\n<strong>Chloroplast</strong>: thylakoids/grana (light-dependent), stroma (Calvin cycle).\n<strong>Lysosomes</strong>: hydrolytic enzymes, pH ~5 → digestion, autophagy.`},
+{h:'Membrane Transport',body:`<strong>Diffusion</strong>: passive, down concentration gradient.\n<strong>Osmosis</strong>: net movement of water down water potential gradient (ψ) across partially permeable membrane. Pure water ψ = 0; solutes lower ψ.\n<strong>Active transport</strong>: against gradient, requires ATP + carrier proteins.\n<strong>Co-transport</strong>: one molecule\'s gradient drives another (e.g. Na⁺/glucose in ileum).`}
+]},
+'bio-3':{title:'Exchange & Transport',sections:[
+{h:'Exchange Surfaces',body:`<strong>Fick\'s Law</strong>: Rate ∝ (SA × Concentration difference) ÷ Thickness.\n\n<strong>Fish gills</strong>: many gill filaments + lamellae (↑SA), thin epithelium, countercurrent flow (~80% O₂ extraction vs ~50% parallel flow).\n<strong>Insect tracheae</strong>: tracheoles deliver O₂ directly to cells, spiracles open/close.\n<strong>Leaf</strong>: stomata (guard cells), spongy mesophyll (large air spaces, ↑SA).`},
+{h:'Haemoglobin',body:`S-shaped dissociation curve: positive cooperativity.\n<strong>Bohr effect</strong>: ↑CO₂ → ↓pH → reduced affinity → curve shifts RIGHT → more O₂ released.\n<strong>Foetal Hb</strong>: higher affinity (curve left-shifted) → picks up O₂ from maternal Hb at placenta.\n<strong>CO₂ transport</strong>: ~85% HCO₃⁻ (carbonic anhydrase), ~10% carbaminoHb, ~5% dissolved.`},
+{h:'Water Transport',body:`<strong>Casparian strip</strong>: suberin in endodermis → blocks apoplast → forces symplast → selective mineral uptake.\n<strong>Cohesion-tension</strong>: transpiration → tension → water column pulled up via cohesion (H-bonds) and adhesion.\n<strong>Transpiration factors</strong>: light (stomata open), temperature (↑evaporation), humidity (↓gradient = ↓transpiration), wind.`}
+]},
+'bio-4':{title:'Genetic Information',sections:[
+{h:'DNA Replication',body:`<strong>Semi-conservative</strong>: each daughter = 1 original + 1 new strand. Proved by Meselson-Statt (¹⁵N/¹⁴N).\n<strong>Enzymes</strong>: Helicase (unwinds), DNA primase (RNA primer), DNA polymerase (extends 5\'→3\'), DNA ligase (joins Okazaki fragments).`},
+{h:'Gene Expression',body:`<strong>Transcription</strong> (nucleus): RNA polymerase → template strand → mRNA. Introns spliced out → mature mRNA.\n<strong>Translation</strong> (ribosome): mRNA codon ↔ tRNA anticodon → peptide bond → polypeptide.\n<strong>Genetic code</strong>: triplet, degenerate, universal, non-overlapping.`},
+{h:'Cell Division',body:`<strong>Mitosis</strong>: PMAT. 1 division → 2 diploid identical daughter cells.\n<strong>Meiosis</strong>: 2 divisions → 4 haploid unique cells.\n<strong>Variation in meiosis</strong>: crossing over (chiasmata in prophase I), independent assortment (metaphase I), random fertilisation.`}
+]},
+'bio-5':{title:'Energy Transfers',sections:[
+{h:'Photosynthesis',body:`<strong>Light-dependent</strong> (thylakoid membranes): photolysis of water → O₂ + H⁺ + e⁻. ATP + NADPH produced. Cyclic photophosphorylation (PSI only): ATP only.\n<strong>Calvin cycle</strong> (stroma): CO₂ + RuBP → 2× GP (RuBisCO). GP → G3P (uses ATP + NADPH). 5/6 G3P → RuBP. 1/6 G3P exits for biosynthesis.`},
+{h:'Aerobic Respiration',body:`<strong>Glycolysis</strong> (cytoplasm): glucose → 2 pyruvate. Net: 2 ATP + 2 NADH.\n<strong>Link reaction</strong> (matrix): pyruvate → acetyl CoA + CO₂ + NADH.\n<strong>Krebs cycle</strong> (matrix): per glucose: 6NADH + 2FADH₂ + 2ATP + 4CO₂.\n<strong>Oxidative phosphorylation</strong> (inner membrane): ETC → H⁺ pumped → ATP synthase → ~26–28 ATP. O₂ = final electron acceptor.\n<strong>Total yield</strong>: ~30–32 ATP per glucose.`}
+]},
+'bio-6':{title:'Organisms & Environment',sections:[
+{h:'Ecosystems',body:`<strong>GPP</strong>: total energy fixed by photosynthesis. <strong>NPP</strong> = GPP − R. Energy transfer efficiency ≈ 10% between trophic levels.\n<strong>Losses</strong>: respiration (heat), excretion, indigestible material.`},
+{h:'Nutrient Cycles',body:`<strong>Nitrogen</strong>: Fixation (Rhizobium/Azotobacter), Nitrification (NH₄⁺→NO₂⁻ Nitrosomonas → NO₃⁻ Nitrobacter, aerobic), Denitrification (NO₃⁻→N₂ Pseudomonas, anaerobic), Ammonification (decomposers → NH₄⁺).\n<strong>Phosphorus</strong>: no gaseous phase. Weathering → PO₄³⁻ → absorbed by plants → eaten → decomposed.`},
+{h:'Biodiversity & Succession',body:`<strong>Primary succession</strong>: bare substrate → pioneer species → climax community.\n<strong>Secondary succession</strong>: soil present but community disturbed (faster).\n<strong>Simpson\'s D</strong> = 1 − [Σn(n−1)/N(N−1)]. D → 1 = high diversity.`}
+]},
+'bio-7':{title:'Genetics & Evolution',sections:[
+{h:'Hardy-Weinberg',body:`<strong>p + q = 1</strong> (allele frequencies). <strong>p² + 2pq + q² = 1</strong> (genotype frequencies).\nAssumptions: large population, random mating, no migration/mutation/selection.`},
+{h:'Natural Selection & Speciation',body:`<strong>Directional</strong>: one extreme favoured (e.g. antibiotic resistance).\n<strong>Stabilising</strong>: intermediate phenotype favoured (e.g. birth weight).\n<strong>Allopatric speciation</strong>: geographic isolation → independent genetic change → reproductive isolation → new species.\n<strong>Sympatric speciation</strong>: reproductive isolation without geographic barrier (e.g. polyploidy).`}
+]},
+'bio-8':{title:'Homeostasis & Response',sections:[
+{h:'Nervous System',body:`<strong>Resting potential</strong>: −70 mV. Na⁺/K⁺-ATPase: 3Na⁺ out, 2K⁺ in.\n<strong>Action potential</strong>: depolarisation (Na⁺ in → +40 mV) → repolarisation (K⁺ out) → hyperpolarisation → restored.\n<strong>Refractory period</strong>: ensures unidirectional propagation.\n<strong>Synapse</strong>: AP → Ca²⁺ in → vesicles fuse → NT released → postsynaptic receptors → EPSP/IPSP.`},
+{h:'Hormonal Control',body:`<strong>Blood glucose</strong>: high → β cells → insulin → GLUT4, glycogenesis. Low → α cells → glucagon → glycogenolysis, gluconeogenesis.\n<strong>ADH</strong>: high osmolarity → hypothalamus → posterior pituitary → ADH → aquaporins in collecting duct → concentrated urine.\n<strong>Type 1</strong>: autoimmune destruction of β cells → no insulin → injections.\n<strong>Type 2</strong>: insulin resistance → diet, exercise, metformin.`}
+]},
+'bio-rp':{title:'Required Practicals',sections:[
+{h:'Key Practicals',body:`<strong>Osmosis in potato</strong>: cut cylinders, different sucrose concentrations, measure % change in mass. Isotonic point = x-axis intercept.\n<strong>Beetroot membrane</strong>: different temperatures, measure absorbance by colorimetry. Higher absorbance = more permeable.\n<strong>Enzyme activity (catalase)</strong>: H₂O₂ substrate, collect O₂ by gas syringe. Vary pH/temperature.\n<strong>Light microscopy</strong>: calibrate eyepiece graticule with stage micrometer. Magnification = image ÷ actual size.`}
+]},
+'ch-1':{title:'Atomic Structure & Mass Spec',sections:[
+{h:'TOF Mass Spectrometry',body:`<strong>4 stages</strong>: (1) Ionisation: ESI (electrospray — gain H⁺) or EI (electron bombardment — M⁺). (2) Acceleration: electric field, all ions same KE. (3) Drift: lighter ions faster (KE = ½mv²). (4) Detection: time → m/z.\n\n<strong>Ar from spectrum</strong>: Ar = Σ(isotope mass × % abundance) ÷ 100.`}
+]},
+'ch-2':{title:'Electronic Structure',sections:[
+{h:'Electron Configurations',body:`Order of filling: 1s 2s 2p 3s 3p 4s 3d...\n<strong>Hund\'s rule</strong>: electrons fill orbitals singly before pairing.\n<strong>Key configs</strong>: Ca: [Ar]4s². Fe: [Ar]3d⁶4s². Fe²⁺: [Ar]3d⁶. Fe³⁺: [Ar]3d⁵ (remove 4s first).`},
+{h:'Ionisation Energies',body:`<strong>1st IE</strong>: X(g) → X⁺(g) + e⁻. Factors: nuclear charge (↑ → ↑ IE), atomic radius (↑ → ↓ IE), shielding (↑ → ↓ IE).\n<strong>Dips</strong>: group 3 < group 2 (p electron shielded by s), group 6 < group 5 (paired p electrons repel).\n<strong>Successive IEs</strong>: large jump when inner shell reached → identifies group.`}
+]},
+'ch-3':{title:'Bonding & Structure',sections:[
+{h:'VSEPR Shapes',body:`LP–LP > LP–BP > BP–BP repulsion.\n2BP: linear 180°. 3BP: trigonal planar 120°. 4BP: tetrahedral 109.5°. 3BP+1LP: trigonal pyramidal 107°. 2BP+2LP: bent 104.5°. 6BP: octahedral 90°.`},
+{h:'Intermolecular Forces',body:`Weakest → strongest: London < dipole-dipole < hydrogen bonds.\n<strong>H-bonds</strong>: H bonded to N, O, or F interacting with lone pair on N, O, or F. Explains anomalous properties of water.\n<strong>London forces</strong>: all molecules, induced temporary dipoles. Stronger with more electrons.`},
+{h:'Giant Structures',body:`<strong>Diamond</strong>: 4 bonds/C, tetrahedral, very hard, insulator, very high MP.\n<strong>Graphite</strong>: layers of hexagonal rings, 1 delocalised e⁻/C → conducts, lubricant.\n<strong>Graphene</strong>: single graphite layer. Extremely strong, excellent conductor.\n<strong>SiO₂</strong>: giant covalent, each Si bonded to 4 O, very high MP.`}
+]},
+'ch-4':{title:'Energetics',sections:[
+{h:'Born-Haber Cycles',body:`ΔHf° = ΔHat(M) + ΔHat(X) + IE₁(M) + EA₁(X) + ΔHlat.\n<strong>Lattice enthalpy</strong>: always exothermic. More negative with: higher ionic charge, smaller ionic radius.\n<strong>ΔHsol</strong> = −ΔHlat + ΔHhyd(cation) + ΔHhyd(anion). ΔHhyd: always exothermic (ion-dipole attractions).`},
+{h:'Gibbs Free Energy',body:`<strong>ΔG = ΔH − TΔS</strong>. Spontaneous if ΔG < 0.\n• ΔH −ve, ΔS +ve: always spontaneous.\n• ΔH +ve, ΔS −ve: never spontaneous.\n• ΔH −ve, ΔS −ve: spontaneous at low T.\n• ΔH +ve, ΔS +ve: spontaneous at high T.`}
+]},
+'ch-5':{title:'Kinetics & Rate Equations',sections:[
+{h:'Rate Equations & Arrhenius',body:`<strong>Rate = k[A]^m[B]^n</strong>. Orders determined experimentally, NOT from stoichiometry.\n<strong>Units of k</strong>: 0th order: mol dm⁻³ s⁻¹. 1st: s⁻¹. 2nd: mol⁻¹ dm³ s⁻¹.\n<strong>Arrhenius</strong>: k = Ae^(−Ea/RT). ln k = ln A − Ea/RT. Plot ln k vs 1/T → gradient = −Ea/R.\n<strong>RDS</strong>: slowest step. Only species in RDS appear in rate equation.`}
+]},
+'ch-6':{title:'Chemical Equilibria',sections:[
+{h:'Equilibrium Constants',body:`<strong>Kc</strong> = [products]/[reactants] (omit solids/pure liquids).\n<strong>Kp</strong>: uses partial pressures. Kp = Kc(RT)^Δn. Partial pressure = mole fraction × total pressure.\n<strong>Le Chatelier\'s</strong>: ↑T → shifts endothermic direction; K changes. Catalyst: NO effect on K or position.`}
+]},
+'ch-7':{title:'Acids, Bases & pH',sections:[
+{h:'pH Calculations',body:`<strong>Strong acid</strong>: [H⁺] = [acid]. pH = −log[H⁺].\n<strong>Weak acid</strong>: [H⁺] = √(Ka × [HA]). pH = −log[H⁺].\n<strong>Buffer</strong>: pH = pKa + log([A⁻]/[HA]). Add acid: H⁺ + A⁻ → HA. Add base: OH⁻ + HA → A⁻ + H₂O.\n<strong>Kw</strong> = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴ at 25°C.`}
+]},
+'ch-8':{title:'Electrode Potential & Cells',sections:[
+{h:'Electrode Potentials',body:`<strong>E°cell = E°cathode − E°anode</strong>. Spontaneous if E°cell > 0.\n<strong>More positive E°</strong> = stronger oxidising agent.\n<strong>More negative E°</strong> = stronger reducing agent.\n<strong>SHE</strong>: Pt electrode, H₂ gas at 100 kPa, 1 mol dm⁻³ H⁺, 298 K, E° = 0.00 V.\nFeasibility from E° is thermodynamic — reaction may be kinetically slow.`}
+]},
+'ch-9':{title:'Transition Metals',sections:[
+{h:'Properties & Complex Ions',body:`<strong>Definition</strong>: forms at least one stable ion with incomplete d subshell. Sc and Zn are NOT transition metals.\n<strong>Ligands</strong>: donate lone pair to central metal ion. Monodentate (H₂O, NH₃, Cl⁻), bidentate (en), hexadentate (EDTA⁴⁻).\n<strong>Shapes</strong>: octahedral (6-coord), tetrahedral (4-coord, e.g. [CoCl₄]²⁻), square planar (e.g. cis-platin).`},
+{h:'Reactions & Colours',body:`<strong>With NaOH</strong>: Fe²⁺ → green ppt (→ orange-brown). Fe³⁺ → orange-brown ppt. Cu²⁺ → pale blue ppt. Co²⁺ → pink/blue ppt. Cr³⁺ → grey-green ppt (dissolves in excess NaOH — amphoteric).\n<strong>With excess NH₃</strong>: Cu²⁺ → pale blue ppt → dissolves → deep blue [Cu(NH₃)₄(H₂O)₂]²⁺. Co²⁺ → ppt dissolves → straw → oxidises in air → brown.\n<strong>Colour</strong>: d-d electron transitions. Different ligands → different crystal field splitting → different wavelength absorbed.`}
+]},
+'ch-10':{title:'Period 3 & Groups 2/7',sections:[
+{h:'Group 2',body:`Reactivity increases down group. With water: M + 2H₂O → M(OH)₂ + H₂. Mg slow, Ca–Ba vigorous.\n<strong>Hydroxide solubility</strong>: increases down group. <strong>Sulfate solubility</strong>: decreases down group (BaSO₄ insoluble — used in barium meal).`},
+{h:'Group 7',body:`Reactivity decreases down group.\n<strong>Halide tests</strong>: AgNO₃ + dilute HNO₃. Cl⁻ → white AgCl (dissolves dilute NH₃). Br⁻ → cream AgBr (dissolves conc NH₃). I⁻ → yellow AgI (insoluble).\n<strong>Cl₂ + cold NaOH</strong>: NaCl + NaOCl + H₂O (bleach). Disproportionation.\n<strong>Cl₂ + hot conc NaOH</strong>: 5NaCl + NaClO₃ + 3H₂O.`}
+]},
+'ch-11':{title:'Organic Mechanisms',sections:[
+{h:'Core Mechanisms',body:`<strong>FRS</strong>: Initiation (UV → homolytic fission), Propagation (chain reactions), Termination (two radicals combine).\n<strong>Electrophilic addition</strong>: alkene + Br₂ → dibromide. Markovnikov: H adds to C with more H (more stable carbocation).\n<strong>Nucleophilic substitution</strong>: halogenoalkanes + OH⁻/CN⁻/NH₃. Reactivity: RI > RBr > RCl.\n<strong>Nitration of benzene</strong>: generate NO₂⁺ (conc HNO₃ + conc H₂SO₄, <55°C) → attacks ring → arenium ion → H⁺ lost.\n<strong>Nucleophilic addition</strong>: carbonyl + HCN → cyanohydrin. Racemic mixture.`}
+]},
+'ch-12':{title:'Organic Functional Groups',sections:[
+{h:'Functional Group Tests',body:`<strong>Aldehyde vs ketone</strong>: Tollens\' (silver mirror = aldehyde). Fehling\'s (brick-red ppt = aldehyde). 2,4-DNPH confirms any C=O.\n<strong>Iodoform test</strong>: I₂/NaOH → yellow CHI₃ = CH₃CHO, methyl ketone, ethanol, or CH₃CH(OH)R.\n<strong>Carboxylic acid vs phenol</strong>: carboxylic acid reacts with Na₂CO₃ (→ CO₂). Phenol does NOT.`},
+{h:'Spectroscopy',body:`<strong>IR</strong>: O–H broad ~2500–3300. C=O ester ~1735, ketone ~1715, amide ~1670. Fingerprint region 500–1500.\n<strong>¹H NMR</strong>: chemical shift identifies H environment. Integration = number of H. (n+1) rule for splitting. TMS δ = 0. Key: –CHO ~9–10, –COOH ~10–12.\n<strong>¹³C NMR</strong>: each peak = one C environment. No splitting. Alkyl ~10–50, C=O ~170–220.`}
+]},
+'ch-13':{title:'Chromatography & Synthesis',sections:[
+{h:'Chromatography & Key Synthesis Routes',body:`<strong>TLC</strong>: Rf = distance compound / distance solvent. More polar → smaller Rf.\n<strong>GC</strong>: retention time identifies compound. Peak area = quantity.\n\n<strong>Key reagents</strong>:\n• Halogenoalkane → alcohol: NaOH(aq), heat\n• Alcohol → alkene: conc H₂SO₄, heat (elimination)\n• Aldehyde/ketone → alcohol: NaBH₄ in methanol\n• Carboxylic acid → ester: alcohol + conc H₂SO₄, reflux\n• Nitrobenzene → phenylamine: Sn + conc HCl, reflux; then NaOH`}
+]},
+'ec-1':{title:'Demand, Supply & Elasticities',sections:[
+{h:'Elasticities',body:`<strong>PED</strong> = %ΔQd / %ΔP. Always negative. Elastic |PED|>1. Inelastic |PED|<1.\n<strong>SPLAT factors</strong>: Substitutes, Proportion of income, Luxury/necessity, Addiction, Time.\n<strong>YED</strong> = %ΔQd / %ΔY. Normal >0 (luxury >1, necessity 0–1). Inferior <0.\n<strong>XED</strong> = %ΔQd(A) / %ΔP(B). Substitutes >0. Complements <0.\n<strong>PES</strong> = %ΔQs / %ΔP. Positive. Factors: spare capacity, time, storability.`}
+]},
+'ec-2':{title:'Market Failure',sections:[
+{h:'Externalities',body:`<strong>Negative production</strong>: MSC > MPC → overproduction. <strong>Negative consumption</strong>: MSB < MPB → overconsumption.\n<strong>Positive production</strong>: MSC < MPC → underproduction. <strong>Positive consumption</strong>: MSB > MPB → underconsumption.\n<strong>Solutions</strong>: taxes (negative), subsidies (positive), regulation, tradeable permits.`},
+{h:'Other Market Failures',body:`<strong>Public goods</strong>: non-excludable + non-rival. Free rider problem. E.g. national defence.\n<strong>Merit goods</strong>: under-consumed (e.g. education). <strong>Demerit goods</strong>: over-consumed (e.g. tobacco).\n<strong>Asymmetric info</strong>: adverse selection (before transaction), moral hazard (after).\n<strong>Government failure</strong>: information gaps, unintended consequences, regulatory capture.`}
+]},
+'ec-3':{title:'National & International Economy',sections:[
+{h:'AD/AS Framework',body:`<strong>AD = C + I + G + (X–M)</strong>.\n<strong>Multiplier</strong>: k = 1/(1−MPC). Injection → larger ΔY. Leakages: saving, tax, imports.\n<strong>Inflation</strong>: demand-pull (AD rightward shift), cost-push (SRAS leftward shift → stagflation).`},
+{h:'Policy & Trade',body:`<strong>Fiscal policy</strong>: ΔG or ΔT. Expansionary: ↑G or ↓T → ↑AD.\n<strong>Monetary policy</strong>: ΔInterest rates. ↓Rates → ↑borrowing → ↑C+I → ↑AD.\n<strong>Supply-side</strong>: shift LRAS right. Education, R&D, deregulation. Long time lags.\n<strong>Comparative advantage</strong>: specialise where opportunity cost lowest → both countries gain.\n<strong>Tariffs</strong>: consumers lose, domestic producers gain, government gains revenue, net welfare loss.`}
+]},
+'ec-4':{title:'Business Behaviour & Market Structure',sections:[
+{h:'Market Structures',body:`<strong>Perfect competition</strong>: P = MC = min AC. Allocatively + productively efficient. Normal profit LR.\n<strong>Monopoly</strong>: P > MC (allocative inefficiency), P > min AC (productive inefficiency), DWL, persistent supernormal profit.\n<strong>Oligopoly</strong>: kinked demand → price rigidity. Collusion raises profits.\n<strong>Profit max rule</strong>: MC = MR. Supernormal profit if AR > ATC.`}
+]},
+'ec-5':{title:'Global Perspectives & Development',sections:[
+{h:'Development',body:`<strong>HDI</strong>: health (life expectancy) + education (mean + expected years schooling) + living standards (GNI per capita PPP). Geometric mean.\n<strong>FDI benefits</strong>: capital, technology transfer, jobs, tax revenue.\n<strong>FDI risks</strong>: profit repatriation, enclave economy, environmental exploitation.\n<strong>Washington Consensus</strong>: privatisation, liberalisation, fiscal austerity. Criticisms: increased inequality, social costs.`}
+]},
+'ec-essay':{title:'Economics Essay Technique',sections:[
+{h:'KAAE & 25-Mark Structure',body:`<strong>KAAE per paragraph</strong>: Knowledge (define terms) → Analysis (mechanism, diagram) → Application (context/data) → Evaluation (limitations, short/long run, magnitude).\n<strong>25-mark structure</strong>: Intro (define, state thesis) → KAAE Point 1 (for) → KAAE Point 2 (for) → KAAE Counter (against) → Justified conclusion.`},
+{h:'Evaluation Phrases',body:`• "However, this depends on the price elasticity of demand..."\n• "In the short run... but in the long run..."\n• "This assumes ceteris paribus — in reality..."\n• "The magnitude of the effect depends on..."\n• "On balance, the most significant factor is... because..."\n\n<strong>Avoid</strong>: "On the one hand... on the other hand" with no conclusion. Always reach a definitive, justified verdict.`}
+]},
+'ex-1':{title:'Command Words',sections:[
+{h:'Key Command Words',body:`<strong>State</strong>: brief fact, no explanation. 1–2 marks.\n<strong>Describe</strong>: say what happens — no mechanism. <strong>Explain</strong>: say WHY — mechanism required.\n<strong>Calculate</strong>: show formula, substitution, working, answer + units.\n<strong>Evaluate</strong>: weigh pros/cons, reach a justified judgement.\n<strong>Compare</strong>: similarities AND differences with direct comparative language.\n<strong>Suggest</strong>: plausible, reasoned answer — more than one may be acceptable.\n<strong>Outline</strong>: key points without full development.`}
+]},
+'ex-2':{title:'Timing & Strategy',sections:[
+{h:'Exam Strategy',body:`<strong>Time allocation</strong>: ~1 mark = 1 minute. Leave 10–15 min for checking.\n<strong>Consequential error rule</strong>: wrong step 1 but correct method → still earn subsequent marks. Always show working.\n<strong>Diagrams</strong>: label axes with quantity + units, label all curves, mark equilibrium, show shifts with arrows, large and neat.\n<strong>Data questions</strong>: always quote specific values with units. Don\'t just describe trends in words.`}
+]}
+};
+
+// ═══════════════════════════════════════════════════════════
+//  PARTS 3 & 4 — APP LOGIC
+// ═══════════════════════════════════════════════════════════
+
+const EXAMS_LIST = [
+  {name:'Economics Paper 1',  subj:'ec',  date:'2026-05-11', session:'AM'},
+  {name:'Economics Paper 2',  subj:'ec',  date:'2026-05-18', session:'PM'},
+  {name:'Chemistry Paper 1',  subj:'ch',  date:'2026-06-02', session:'AM'},
+  {name:'Economics Paper 3',  subj:'ec',  date:'2026-06-04', session:'AM'},
+  {name:'Biology Paper 1',    subj:'bio', date:'2026-06-04', session:'PM'},
+  {name:'Chemistry Paper 2',  subj:'ch',  date:'2026-06-09', session:'AM'},
+  {name:'Biology Paper 2',    subj:'bio', date:'2026-06-12', session:'AM'},
+  {name:'Chemistry Paper 3',  subj:'ch',  date:'2026-06-15', session:'AM'},
+  {name:'Biology Paper 3',    subj:'bio', date:'2026-06-16', session:'AM'},
+];
+
+const HADITHS = [
+  '"Seeking knowledge is an obligation upon every Muslim." — Ibn Majah (Sahih)',
+  '"Whoever travels a path in search of knowledge, Allah will make easy for him a path to Paradise." — Muslim (Sahih)',
+  '"Take advantage of five before five: your youth before old age, your health before sickness, your wealth before poverty, your free time before preoccupation, and your life before death." — Al-Hakim (Sahih)',
+  '"The strong person is not the one who can wrestle, but the one who controls himself when angry." — Bukhari (Sahih)',
+  '"Verily, with hardship comes ease." — Quran 94:5',
+  '"Indeed, Allah will not change the condition of a people until they change what is in themselves." — Quran 13:11',
+  '"Man will have nothing except what he strove for." — Quran 53:39',
+  '"Make things easy, do not make them difficult." — Bukhari (Sahih)',
+  '"O you who believe! Seek help through patience and prayer." — Quran 2:153',
+  '"And whoever puts their trust in Allah — He will be sufficient for them." — Quran 65:3',
+];
+
+const XP_VALUES = {got:10,hard:4,again:1,correct:12,blitz:8};
+const SUBJ_KEY  = {bio:'bio',chem:'chem',econ:'econ',exam:'exam'};
+
+let STATE = {xp:0,streak:0,lastStudy:null,sessions:0,cardsTotal:0,cardsCorrect:0,topics:{}};
+
+function saveState(){try{localStorage.setItem('rhq_v2',JSON.stringify(STATE));}catch(e){}}
+function loadState(){try{const r=localStorage.getItem('rhq_v2');if(r)STATE={...STATE,...JSON.parse(r)};}catch(e){}}
+function getTopicData(id){if(!STATE.topics[id])STATE.topics[id]={seen:0,correct:0,again:0};return STATE.topics[id];}
+function updateTopicScore(id,result){const t=getTopicData(id);t.seen++;if(result==='got')t.correct++;if(result==='again')t.again++;saveState();}
+function topicAccuracy(id){const t=getTopicData(id);if(!t.seen)return null;return Math.round((t.correct/t.seen)*100);}
+
+function recordSession(){
+  const today=new Date().toDateString();
+  if(STATE.lastStudy!==today){
+    const yesterday=new Date(Date.now()-86400000).toDateString();
+    STATE.streak=(STATE.lastStudy===yesterday)?STATE.streak+1:1;
+    STATE.lastStudy=today;
+  }
+  STATE.sessions++;
+  saveState();
+  updateHeaderStats();
+}
+
+function addXP(amount,label){
+  STATE.xp+=amount;saveState();updateHeaderStats();
+  showToast('+'+amount+' XP — '+label);
+  spawnConfetti(amount);
+}
+
+function updateHeaderStats(){
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('hd-st',STATE.streak);set('hd-xp',STATE.xp);set('st-xp',STATE.xp);
+  set('st-sess',STATE.sessions);set('st-cards',STATE.cardsTotal);
+  set('st-acc',STATE.cardsTotal?Math.round((STATE.cardsCorrect/STATE.cardsTotal)*100)+'%':'0%');
+}
+
+function showToast(msg){
+  const old=document.querySelector('.toast');if(old)old.remove();
+  const t=document.createElement('div');t.className='toast';t.textContent=msg;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),2200);
+}
+
+function spawnConfetti(amount){
+  if(amount<4)return;
+  const cols=['#00e87a','#ff5a2e','#38c4fb','#b48eff','#ffd700'];
+  const count=Math.min(amount*2,40);
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');el.className='cp';
+      el.style.cssText=`left:${Math.random()*100}vw;top:${-10+Math.random()*20}px;background:${cols[Math.floor(Math.random()*cols.length)]};width:${5+Math.random()*6}px;height:${5+Math.random()*6}px;animation-duration:${1.2+Math.random()*0.8}s;animation-delay:${Math.random()*0.4}s;`;
+      document.body.appendChild(el);setTimeout(()=>el.remove(),2200);
+    },i*30);
+  }
+}
+
+// ── NAVIGATION ────────────────────────────────────────────
+function goPage(p,btn){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+  document.querySelectorAll('.nb').forEach(x=>x.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  if(p==='home')renderHome();
+  stopAllTimers();
+}
+
+function setTab(subj,mode,btn){
+  ['topics','notes','all','quiz','blitz'].forEach(t=>{
+    const el=document.getElementById(subj+'-'+t);
+    if(el)el.style.display='none';
+  });
+  const target=document.getElementById(subj+'-'+mode);
+  if(target){
+    target.style.display='block';
+    if(mode==='topics')renderTopics(subj);
+    if(mode==='notes')renderNotes(subj);
+    if(mode==='all')renderAllCards(subj);
+    if(mode==='quiz')renderQuizLauncher(subj);
+    if(mode==='blitz')renderBlitzLauncher(subj);
+  }
+  btn.closest('.stabs').querySelectorAll('.stb').forEach(x=>x.classList.remove('on'));
+  btn.classList.add('on');
+  stopAllTimers();
+}
+
+// ── HOME ──────────────────────────────────────────────────
+function renderHome(){
+  renderHadith();renderCountdown();renderSubjectCards();renderDiagnostics();renderActionPlan();updateHeaderStats();
+}
+
+function renderHadith(){
+  const el=document.getElementById('daily-hadith');
+  if(!el)return;
+  el.textContent=HADITHS[new Date().getDate()%HADITHS.length];
+}
+
+function parseExamDate(dateStr){
+  // Parse as local noon to avoid UTC midnight timezone off-by-one
+  const[y,m,d]=dateStr.split('-').map(Number);
+  return new Date(y,m-1,d,12,0,0);
+}
+
+function daysUntil(dateStr){
+  const examDate=parseExamDate(dateStr);
+  const now=new Date();
+  const todayMidnight=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  return Math.ceil((examDate-todayMidnight)/86400000);
+}
+
+function renderCountdown(){
+  const list=document.getElementById('countdown-list');if(!list)return;
+  const upcoming=EXAMS_LIST
+    .map(e=>({...e,days:daysUntil(e.date)}))
+    .filter(e=>e.days>0).sort((a,b)=>a.days-b.days).slice(0,9);
+  const colMap={bio:'var(--bio)',ch:'var(--ch)',ec:'var(--ec)'};
+  list.innerHTML=upcoming.map(e=>{
+    const cls=e.days<=14?'d-red':e.days<=30?'d-amb':'d-grn';
+    const[y,m,d]=e.date.split('-').map(Number);
+    const dateLabel=new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    return`<div class="ex-row"><div class="ex-dot" style="background:${colMap[e.subj]||'var(--ex)'}"></div><div class="ex-name">${e.name}</div><div class="ex-date">${dateLabel} <span style="font-size:9px;color:var(--mut)">${e.session||''}</span></div><div class="ex-days ${cls}">${e.days}d</div></div>`;
+  }).join('')+(upcoming.length===0?'<div class="empty-msg">All exams complete 🎉</div>':'');
+}
+
+function renderSubjectCards(){
+  ['bio','chem','econ','exam'].forEach(s=>{
+    const topics=DATA[SUBJ_KEY[s]]||[];
+    let seen=0,correct=0;
+    topics.forEach(t=>{const td=getTopicData(t.id);seen+=td.seen;correct+=td.correct;});
+    const pct=seen?Math.round((correct/seen)*100):0;
+    ['spb-','spt-','hpb-','hpl-'].forEach((pfx,i)=>{
+      const el=document.getElementById(pfx+s);
+      if(!el)return;
+      if(i===0||i===2)el.style.width=pct+'%';
+      else el.textContent=pct+'% mastered';
+    });
+  });
+}
+
+function renderDiagnostics(){
+  const all=[];
+  ['bio','chem','econ','exam'].forEach(s=>{
+    (DATA[SUBJ_KEY[s]]||[]).forEach(t=>{
+      const acc=topicAccuracy(t.id);
+      if(acc!==null)all.push({id:t.id,n:t.n,subj:s,acc});
+    });
+  });
+  const sorted=[...all].sort((a,b)=>a.acc-b.acc);
+  const weak=sorted.slice(0,5),strong=sorted.slice(-5).reverse();
+  const bc={bio:'bbio',chem:'bch',econ:'bec',exam:'bex'};
+  const mk=(items,pctCls)=>items.length===0?'<div class="empty-msg">Complete cards to unlock</div>':
+    items.map(t=>`<div class="di"><div class="di-n">${t.n}</div><div class="di-b ${bc[t.subj]}">${t.subj.toUpperCase()}</div><div class="di-pct ${pctCls}">${t.acc}%</div></div>`).join('');
+  const we=document.getElementById('weak-list'),se=document.getElementById('strong-list');
+  if(we)we.innerHTML=mk(weak,'pct-r');
+  if(se)se.innerHTML=mk(strong,'pct-g');
+}
+
+function renderActionPlan(){
+  const el=document.getElementById('next-actions');if(!el)return;
+  const now=new Date();
+  const next=EXAMS_LIST.map(e=>({...e,days:daysUntil(e.date)})).filter(e=>e.days>0).sort((a,b)=>a.days-b.days)[0];
+  const subjMap={bio:'bio',ec:'econ',ch:'chem'};
+  const wt=next?getWeakestTopic(subjMap[next.subj]):null;
+  const actions=[];
+  if(next)actions.push(`${next.name} is in <strong>${next.days} days</strong> — prioritise today.`);
+  if(wt)actions.push(`Weakest area: <strong>${wt.n}</strong> — do a focused flashcard session now.`);
+  actions.push('Run <strong>Blitz mode</strong> on at least one topic to stress-test recall.');
+  actions.push('Log 3+ quiz questions today to build your diagnostic data.');
+  actions.push('"Whoever travels a path seeking knowledge, Allah eases a path to Paradise." — Muslim');
+  el.innerHTML=actions.map((a,i)=>`<div class="ni"><div class="nn">${i+1}</div><div>${a}</div></div>`).join('');
+}
+
+function getWeakestTopic(sk){
+  const topics=DATA[sk]||[];let worst=null,worstAcc=101;
+  topics.forEach(t=>{const acc=topicAccuracy(t.id);if(acc!==null&&acc<worstAcc){worstAcc=acc;worst=t;}});
+  return worst;
+}
+
+// ── TOPICS ────────────────────────────────────────────────
+function renderTopics(subj){
+  const el=document.getElementById(subj+'-topics');if(!el)return;
+  const topics=DATA[SUBJ_KEY[subj]]||[];
+  const sections={};
+  topics.forEach(t=>{if(!sections[t.sec])sections[t.sec]=[];sections[t.sec].push(t);});
+  let html='';
+  Object.entries(sections).forEach(([sec,ts])=>{
+    html+=`<div class="sec-hd">${sec}</div>`;
+    ts.forEach(t=>{
+      const acc=topicAccuracy(t.id),td=getTopicData(t.id);
+      let rc='grey',rl='–';
+      if(acc!==null){rc=acc>=75?'grn':acc>=45?'amb':'red';rl=acc+'%';}
+      html+=`<div class="tr" onclick="openTopicCards('${subj}','${t.id}')"><div class="tr-i">${t.i}</div><div class="tr-n">${t.n}<div class="tr-c">${td.seen} seen · ${t.cards.length} total</div></div><div class="rag ${rc}"></div><div class="tr-s ${rc==='grn'?'g':rc==='amb'?'w':rc==='red'?'b':'n'}">${rl}</div></div>`;
+    });
+  });
+  el.innerHTML=html;
+}
+
+function openTopicCards(subj,topicId){
+  const topics=DATA[SUBJ_KEY[subj]]||[];
+  const topic=topics.find(t=>t.id===topicId);
+  if(!topic)return;
+  ['topics','notes','quiz','blitz'].forEach(m=>{const e=document.getElementById(subj+'-'+m);if(e)e.style.display='none';});
+  const allEl=document.getElementById(subj+'-all');
+  if(allEl){allEl.style.display='block';startFlashcards(subj,topic,allEl);}
+  document.getElementById('pg-'+subj).querySelectorAll('.stb').forEach((b,i)=>b.classList.toggle('on',i===2));
+}
+
+// ── NOTES ─────────────────────────────────────────────────
+function renderNotes(subj){
+  const el=document.getElementById(subj+'-notes');if(!el)return;
+  const topics=DATA[SUBJ_KEY[subj]]||[];
+  el.innerHTML=`<div style="margin-bottom:12px;font-family:var(--M);font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:.08em">${topics.length} topics · tap to expand</div>`+
+    topics.map(t=>{
+      const notes=NOTES[t.id];
+      const hasSections=notes&&notes.sections&&notes.sections.length;
+      return`<div class="note-card" id="nc-${t.id}" onclick="toggleNote('${t.id}','${subj}')">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:18px">${t.i}</span>
+          <div style="flex:1"><h4>${t.n}</h4><p>${t.sec} · ${t.cards.length} cards${hasSections?' · '+notes.sections.length+' sections':''}</p></div>
+          <span id="na-${t.id}" style="color:var(--sub);font-size:12px;transition:transform .2s;display:inline-block">▸</span>
+        </div>
+        <div id="ne-${t.id}" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)">
+          ${hasSections?renderNoteContent(notes):renderFallbackNote(t)}
+        </div>
+      </div>`;
+    }).join('');
+}
+
+function toggleNote(topicId){
+  const panel=document.getElementById('ne-'+topicId);
+  const arrow=document.getElementById('na-'+topicId);
+  if(!panel)return;
+  const open=panel.style.display!=='none';
+  panel.style.display=open?'none':'block';
+  if(arrow)arrow.style.transform=open?'':'rotate(90deg)';
+}
+
+function renderNoteContent(notes){
+  return notes.sections.map(s=>`
+    <div style="margin-bottom:14px">
+      <div style="font-family:var(--H);font-size:12px;font-weight:700;color:var(--tx);margin-bottom:6px;padding:4px 8px;background:var(--s3);border-radius:5px;border-left:2px solid var(--bd3)">${s.h}</div>
+      <div style="font-size:12px;line-height:1.8;color:#b0bcd8;padding:0 4px">${
+        s.body.replace(/\*\*(.+?)\*\*/g,'<strong style="color:var(--tx)">$1</strong>')
+              .replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>')
+      }</div>
+    </div>`).join('');
+}
+
+function renderFallbackNote(topic){
+  return`<div style="font-size:12px;color:var(--sub);font-style:italic;margin-bottom:8px">Key points from flashcards:</div>`+
+    topic.cards.slice(0,5).map(c=>`<div style="margin-bottom:8px;padding:8px;background:var(--s3);border-radius:7px;border:1px solid var(--bd)"><div style="font-size:11px;font-weight:600;color:var(--tx);margin-bottom:3px">${c.q}</div><div style="font-size:11px;color:#9aa3c4;line-height:1.6">${c.a.substring(0,180)}...</div></div>`).join('');
+}
+
+// ── FLASHCARDS ────────────────────────────────────────────
+let FC={subj:null,topic:null,deck:[],idx:0,flipped:false,session:{got:0,hard:0,again:0}};
+
+function renderAllCards(subj){
+  const el=document.getElementById(subj+'-all');if(!el)return;
+  const topics=DATA[SUBJ_KEY[subj]]||[];
+  const deck=[];
+  topics.forEach(t=>t.cards.forEach(c=>deck.push({...c,topicId:t.id,topicN:t.n})));
+  startFlashcardDeck(subj,null,deck,el);
+}
+
+function startFlashcards(subj,topic,el){
+  const deck=topic.cards.map(c=>({...c,topicId:topic.id,topicN:topic.n}));
+  startFlashcardDeck(subj,topic,deck,el);
+}
+
+function startFlashcardDeck(subj,topic,deck,el){
+  const shuffled=[...deck].sort(()=>Math.random()-0.5);
+  FC={subj,topic,deck:shuffled,idx:0,flipped:false,session:{got:0,hard:0,again:0}};
+  recordSession();
+  renderFC(el);
+}
+
+function renderFC(el){
+  if(!el)el=document.getElementById(FC.subj+'-all');
+  if(!el)return;
+  if(FC.idx>=FC.deck.length){renderFCResult(el);return;}
+  const card=FC.deck[FC.idx];
+  const pct=Math.round((FC.idx/FC.deck.length)*100);
+  FC.flipped=false;
+  el.innerHTML=`
+    <div class="fc-hd">
+      <button class="bk" onclick="fcBack()">← Topics</button>
+      <div class="fc-title">${card.topicN}</div>
+      <div class="fc-prog">${FC.idx+1} / ${FC.deck.length}</div>
+    </div>
+    <div style="height:3px;background:var(--s3);border-radius:99px;margin-bottom:13px;overflow:hidden">
+      <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--bio),var(--ec));border-radius:99px;transition:width .4s"></div>
+    </div>
+    <div class="fc-wrap" onclick="flipCard()">
+      <div class="fc-in" id="fc-inner">
+        <div class="fc-front"><div class="fc-tag">TAP TO REVEAL · ${FC.idx+1}/${FC.deck.length}</div><div class="fc-q">${card.q}</div><div class="fc-hint">Tap card to see answer</div></div>
+        <div class="fc-back"><div class="fc-tag">ANSWER</div><div class="fc-a">${card.a}</div></div>
+      </div>
+    </div>
+    <button class="flip-btn" id="flip-btn" onclick="flipCard()">👁 Reveal Answer</button>
+    <div class="fc-acts" id="fc-acts">
+      <button class="fca ag" onclick="rateCard('again')">✕ Again</button>
+      <button class="fca hrd" onclick="rateCard('hard')">~ Hard</button>
+      <button class="fca got" onclick="rateCard('got')">✓ Got It</button>
+    </div>`;
+}
+
+function flipCard(){
+  if(FC.flipped)return;FC.flipped=true;
+  const inner=document.getElementById('fc-inner');
+  const btn=document.getElementById('flip-btn');
+  const acts=document.getElementById('fc-acts');
+  if(inner)inner.classList.add('fl');
+  if(btn)btn.style.display='none';
+  if(acts)acts.querySelectorAll('.fca').forEach(b=>b.style.display='flex');
+}
+
+function rateCard(result){
+  if(!FC.flipped)return;
+  const card=FC.deck[FC.idx];
+  FC.session[result]++;
+  STATE.cardsTotal++;
+  if(result==='got')STATE.cardsCorrect++;
+  updateTopicScore(card.topicId,result);
+  addXP(XP_VALUES[result],result==='got'?'Card mastered!':result==='hard'?'Keep going':'Review again');
+  if(result==='again'){
+    const reruns=FC.deck.filter(c=>c.q===card.q).length;
+    if(reruns<3)FC.deck.push({...card});
+  }
+  FC.idx++;
+  renderFC(document.getElementById(FC.subj+'-all'));
+}
+
+function fcBack(){
+  const subj=FC.subj;
+  ['topics','notes','all','quiz','blitz'].forEach(m=>{const e=document.getElementById(subj+'-'+m);if(e)e.style.display='none';});
+  const te=document.getElementById(subj+'-topics');if(te){te.style.display='block';renderTopics(subj);}
+  document.getElementById('pg-'+subj).querySelectorAll('.stb').forEach((b,i)=>b.classList.toggle('on',i===0));
+  stopAllTimers();
+}
+
+function renderFCResult(el){
+  const{got,hard,again}=FC.session;
+  const total=got+hard+again;
+  const pct=total?Math.round((got/total)*100):0;
+  const grade=pct>=90?['A*','g-as']:pct>=80?['A','g-a']:pct>=70?['B','g-b']:pct>=60?['C','g-c']:['Need Work','g-f'];
+  addXP(got*2,'Session complete!');
+  el.innerHTML=`<div class="result"><div class="result-pct" style="color:var(--ok)">${pct}%</div><div class="result-sub">${got} mastered · ${hard} hard · ${again} reviewing</div><div class="result-grade ${grade[1]}">${grade[0]}</div><div class="result-acts"><button class="rb" onclick="fcBack()">🔁 Try Again</button><button class="rb p" onclick="fcBack()">✓ Done</button></div></div>`;
+  renderSubjectCards();renderDiagnostics();
+}
+
+// ── QUIZ ──────────────────────────────────────────────────
+let QZ={subj:null,questions:[],idx:0,score:0,answered:false,timer:null,timeLeft:0};
+
+function renderQuizLauncher(subj){
+  const el=document.getElementById(subj+'-quiz');if(!el)return;
+  const topics=DATA[SUBJ_KEY[subj]]||[];
+  el.innerHTML=`<div style="text-align:center;padding:20px 0">
+    <div style="font-size:48px;margin-bottom:12px">❓</div>
+    <div style="font-family:var(--H);font-size:18px;font-weight:800;margin-bottom:6px">Quiz Mode</div>
+    <div style="color:var(--sub);font-size:13px;margin-bottom:20px">15 questions · 30 seconds each · MCQ</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px">
+      ${topics.map(t=>`<button class="stb" onclick="startQuiz('${subj}','${t.id}',this)">${t.i} ${t.n}</button>`).join('')}
+      <button class="stb on" onclick="startQuiz('${subj}','all',this)">🌐 All Topics</button>
+    </div></div>`;
+}
+
+function startQuiz(subj,topicId,btn){
+  if(btn){btn.closest('div').querySelectorAll('.stb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+  const topics=DATA[SUBJ_KEY[subj]]||[];
+  let pool=[];
+  if(topicId==='all')topics.forEach(t=>t.cards.forEach(c=>pool.push({...c,topicId:t.id})));
+  else{const t=topics.find(t=>t.id===topicId);if(t)t.cards.forEach(c=>pool.push({...c,topicId:t.id}));}
+  if(pool.length<4){showToast('Not enough cards!');return;}
+  pool=pool.sort(()=>Math.random()-0.5).slice(0,15);
+  QZ={subj,questions:pool,idx:0,score:0,answered:false,timer:null,timeLeft:0};
+  recordSession();renderQuizQuestion();
+}
+
+function renderQuizQuestion(){
+  const el=document.getElementById(QZ.subj+'-quiz');if(!el)return;
+  if(QZ.idx>=QZ.questions.length){renderQuizResult();return;}
+  const q=QZ.questions[QZ.idx];
+  const pct=Math.round((QZ.idx/QZ.questions.length)*100);
+  QZ.answered=false;
+  const opts=[{text:q.a,correct:true},...(q.opts||[]).slice(0,3).map(o=>({text:o,correct:false}))].sort(()=>Math.random()-0.5);
+  el.innerHTML=`
+    <div class="q-hd"><div style="font-family:var(--H);font-size:14px;font-weight:700">Q${QZ.idx+1}/${QZ.questions.length}</div><div class="qtmr" id="qtmr">30</div></div>
+    <div class="q-pb"><div class="q-pbf" style="width:${pct}%"></div></div>
+    <div class="q-blk">
+      <div class="q-num">QUESTION ${QZ.idx+1} OF ${QZ.questions.length}</div>
+      <div class="q-txt">${q.q}</div>
+      <div class="q-opts">${opts.map((o,i)=>`<button class="q-opt" onclick="answerQuiz(this,${o.correct})"><div class="q-bd">${['A','B','C','D'][i]}</div><div>${o.text}</div></button>`).join('')}</div>
+      <div class="q-fb" id="q-fb"></div>
+    </div>`;
+  clearInterval(QZ.timer);QZ.timeLeft=30;
+  QZ.timer=setInterval(()=>{
+    QZ.timeLeft--;
+    const te=document.getElementById('qtmr');
+    if(te){te.textContent=QZ.timeLeft;te.classList.toggle('red',QZ.timeLeft<=10);}
+    if(QZ.timeLeft<=0){clearInterval(QZ.timer);if(!QZ.answered)timeOutQuiz();}
+  },1000);
+}
+
+function timeOutQuiz(){
+  QZ.answered=true;
+  document.querySelectorAll('.q-opt').forEach(o=>o.disabled=true);
+  const fb=document.getElementById('q-fb');
+  if(fb){fb.className='q-fb no';fb.textContent='⏱ Time up! '+QZ.questions[QZ.idx].a.substring(0,120)+'...';}
+  setTimeout(()=>{QZ.idx++;renderQuizQuestion();},2200);
+}
+
+function answerQuiz(btn,isCorrect){
+  if(QZ.answered)return;QZ.answered=true;clearInterval(QZ.timer);
+  document.querySelectorAll('.q-opt').forEach(o=>o.disabled=true);
+  btn.classList.add(isCorrect?'cor':'wr');
+  if(!isCorrect){
+    document.querySelectorAll('.q-opt').forEach(o=>{
+      if(o.querySelector('div:last-child').textContent===QZ.questions[QZ.idx].a.substring(0,o.querySelector('div:last-child').textContent.length))o.classList.add('cor');
+    });
+  }
+  const fb=document.getElementById('q-fb');
+  if(isCorrect){
+    QZ.score++;STATE.cardsTotal++;STATE.cardsCorrect++;
+    updateTopicScore(QZ.questions[QZ.idx].topicId,'got');
+    addXP(XP_VALUES.correct,'Correct!');
+    if(fb){fb.className='q-fb ok';fb.textContent='✓ Correct! '+QZ.questions[QZ.idx].a.substring(0,150);}
+  }else{
+    STATE.cardsTotal++;
+    updateTopicScore(QZ.questions[QZ.idx].topicId,'again');
+    if(fb){fb.className='q-fb no';fb.textContent='✗ Answer: '+QZ.questions[QZ.idx].a.substring(0,150);}
+  }
+  saveState();
+  setTimeout(()=>{QZ.idx++;renderQuizQuestion();},2000);
+}
+
+function renderQuizResult(){
+  const el=document.getElementById(QZ.subj+'-quiz');if(!el)return;
+  const pct=Math.round((QZ.score/QZ.questions.length)*100);
+  const grade=pct>=90?['A*','g-as']:pct>=80?['A','g-a']:pct>=70?['B','g-b']:pct>=60?['C','g-c']:['F','g-f'];
+  addXP(QZ.score*3,'Quiz complete!');
+  el.innerHTML=`<div class="result"><div class="result-pct" style="color:var(--ec)">${pct}%</div><div class="result-sub">${QZ.score} / ${QZ.questions.length} correct</div><div class="result-grade ${grade[1]}">${grade[0]}</div><div class="result-acts"><button class="rb" onclick="startQuiz('${QZ.subj}','all',null)">🔁 New Quiz</button><button class="rb p" onclick="renderQuizLauncher('${QZ.subj}')">← Back</button></div></div>`;
+  renderSubjectCards();renderDiagnostics();
+}
+
+// ── BLITZ ─────────────────────────────────────────────────
+let BL={subj:null,questions:[],idx:0,score:0,timer:null,timeLeft:45,running:false,answered:false};
+
+function renderBlitzLauncher(subj){
+  const el=document.getElementById(subj+'-blitz');if(!el)return;
+  const topics=DATA[SUBJ_KEY[subj]]||[];
+  el.innerHTML=`<div style="text-align:center;padding:20px 0">
+    <div style="font-size:48px;margin-bottom:12px">⚡</div>
+    <div style="font-family:var(--H);font-size:18px;font-weight:800;margin-bottom:6px">Blitz Mode</div>
+    <div style="color:var(--sub);font-size:13px;margin-bottom:20px">45 seconds · Type key words · As many as you can</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px">
+      ${topics.map(t=>`<button class="stb" onclick="startBlitz('${subj}','${t.id}',this)">${t.i} ${t.n}</button>`).join('')}
+      <button class="stb on" onclick="startBlitz('${subj}','all',this)">🌐 All Topics</button>
+    </div></div>`;
+}
+
+function startBlitz(subj,topicId,btn){
+  if(btn){btn.closest('div').querySelectorAll('.stb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+  const topics=DATA[SUBJ_KEY[subj]]||[];
+  let pool=[];
+  if(topicId==='all')topics.forEach(t=>t.cards.forEach(c=>pool.push({...c,topicId:t.id})));
+  else{const t=topics.find(t=>t.id===topicId);if(t)t.cards.forEach(c=>pool.push({...c,topicId:t.id}));}
+  pool=pool.sort(()=>Math.random()-0.5);
+  BL={subj,questions:pool,idx:0,score:0,timer:null,timeLeft:45,running:true,answered:false};
+  recordSession();renderBlitzCard();
+  BL.timer=setInterval(()=>{
+    BL.timeLeft--;
+    const tt=document.getElementById('bl-tmr-txt');
+    const bar=document.getElementById('bl-bar');
+    if(tt)tt.textContent=BL.timeLeft+'s';
+    if(bar){bar.style.width=(BL.timeLeft/45*100)+'%';bar.style.background=BL.timeLeft<=10?'var(--no)':BL.timeLeft<=20?'var(--wn)':'var(--ok)';}
+    if(BL.timeLeft<=0){clearInterval(BL.timer);BL.running=false;renderBlitzResult();}
+  },1000);
+}
+
+function renderBlitzCard(){
+  const el=document.getElementById(BL.subj+'-blitz');if(!el||!BL.running)return;
+  if(BL.idx>=BL.questions.length){BL.idx=0;BL.questions=BL.questions.sort(()=>Math.random()-0.5);}
+  const q=BL.questions[BL.idx];BL.answered=false;
+  el.innerHTML=`
+    <div class="bl-tmr"><span id="bl-tmr-txt">${BL.timeLeft}s</span> remaining · ${BL.score} correct</div>
+    <div class="bl-bar" id="bl-bar" style="width:${BL.timeLeft/45*100}%;background:var(--ok)"></div>
+    <div class="bl-card"><div class="bl-q">${q.q}</div><input class="bl-inp" id="bl-inp" type="text" placeholder="Type key words..." autocomplete="off" autocorrect="off" spellcheck="false"></div>
+    <div style="display:flex;gap:7px;justify-content:center">
+      <button class="btn" onclick="checkBlitz()">✓ Submit</button>
+      <button class="btn" onclick="skipBlitz()">→ Skip</button>
+    </div>
+    <div id="bl-fb" style="margin-top:10px;font-size:12px;color:var(--sub);text-align:center"></div>`;
+  const inp=document.getElementById('bl-inp');
+  if(inp){inp.focus();inp.addEventListener('keydown',e=>{if(e.key==='Enter')checkBlitz();});}
+}
+
+function checkBlitz(){
+  if(BL.answered||!BL.running)return;
+  const inp=document.getElementById('bl-inp');if(!inp)return;
+  const userAns=inp.value.toLowerCase().trim();
+  const q=BL.questions[BL.idx];
+  const kws=extractKeywords(q.a);
+  const matched=kws.filter(kw=>userAns.includes(kw));
+  const correct=userAns.length>1&&matched.length>=Math.max(1,Math.floor(kws.length*0.3));
+  BL.answered=true;inp.classList.add(correct?'ok':'no');inp.disabled=true;
+  const fb=document.getElementById('bl-fb');
+  if(correct){BL.score++;updateTopicScore(q.topicId,'got');addXP(XP_VALUES.blitz,'Blitz point!');if(fb)fb.innerHTML='<span style="color:var(--ok)">✓ Correct!</span>';}
+  else{updateTopicScore(q.topicId,'again');if(fb)fb.innerHTML='<span style="color:var(--no)">✗</span> Key words: <span style="color:var(--ec)">'+kws.slice(0,5).join(', ')+'</span>';}
+  if(BL.running){BL.idx++;setTimeout(()=>{if(BL.running)renderBlitzCard();},correct?700:1400);}
+}
+
+function skipBlitz(){if(!BL.running)return;BL.idx++;if(BL.running)renderBlitzCard();}
+
+function extractKeywords(text){
+  const stop=new Set(['the','and','are','was','were','have','has','from','that','this','with','they','for','not','but','can','its','which','when','into','also','each','both','then','than','their','been','more','form','such','some','all','any','only','used','very','just','does','where','what','how','may','most','these','those','same','give','able','across','after','along','only','other','over','through','under','upon','without','within','would','could','should','being','having','making']);
+  return text.toLowerCase().replace(/[^\w\s]/g,' ').split(/\s+/).filter(w=>w.length>3&&!stop.has(w)).slice(0,12);
+}
+
+function renderBlitzResult(){
+  const el=document.getElementById(BL.subj+'-blitz');if(!el)return;
+  const pct=BL.idx?Math.round((BL.score/BL.idx)*100):0;
+  addXP(BL.score*XP_VALUES.blitz,'Blitz complete!');
+  el.innerHTML=`<div class="result"><div class="result-pct" style="color:var(--ex)">${BL.score}</div><div class="result-sub">correct answers in 45 seconds</div><div class="result-grade ${pct>=80?'g-as':pct>=60?'g-a':pct>=40?'g-b':'g-f'}">${pct>=80?'🔥 On fire!':pct>=60?'💪 Solid':pct>=40?'📈 Building':'🔁 Keep drilling'}</div><div class="result-acts"><button class="rb" onclick="startBlitz('${BL.subj}','all',null)">⚡ Again</button><button class="rb p" onclick="renderBlitzLauncher('${BL.subj}')">← Back</button></div></div>`;
+  renderSubjectCards();renderDiagnostics();
+}
+
+function stopAllTimers(){
+  if(QZ.timer){clearInterval(QZ.timer);QZ.timer=null;}
+  if(BL.timer){clearInterval(BL.timer);BL.timer=null;BL.running=false;}
+}
+
+// ── AI TUTOR ──────────────────────────────────────────────
+const AI_MODES={
+  tutor:'Answer questions clearly and concisely. Use AQA/Edexcel mark scheme language. Be direct and exam-focused. No waffle.',
+  question:'Generate a realistic past-paper style exam question with mark allocation. State the topic and paper. Wait for the student to answer before giving the mark scheme.',
+  mark:'Act as an AQA/Edexcel examiner. Mark the student\'s answer strictly. Go point by point. Award marks explicitly: ✓ +1 or ✗ missed. Give final tally X/Y and the single most important thing to improve.',
+  explain:'Explain the concept fully: (1) spec definition, (2) mechanism step by step, (3) concrete example, (4) what examiners look for, (5) 2-3 common student mistakes.',
+  quickfire:'Ask ONE short question at a time. Wait for answer. Immediately respond: ✓ correct / ✗ incorrect + correct answer in ONE sentence. Keep score every 5 questions. Fast pace.'
+};
+
+const AI_SYSTEM_BASE=`You are a veteran AQA/Edexcel A-Level examiner and expert tutor with 20+ years marking experience. You mark Biology (AQA 7402), Chemistry (AQA 7405), and Economics A (Edexcel 9EC0).\n\nStudent: Sami, 18, Muslim, London. Targeting A*A*A* in summer 2026. ADHD — keep responses punchy and structured. No waffle.\n\nRULES:\n1. Only cover AQA/Edexcel spec content. Never go beyond spec.\n2. Use precise mark scheme terminology.\n3. For calculations: always show formula → substitution → answer with units.\n4. Use bullet points for multi-point answers.\n5. Never use Arabic script. Reference Quran/hadith by translation or surah:ayah only.\n6. End longer responses with one brief motivational Islamic reminder when appropriate.`;
+
+let AI_STATE={mode:'tutor',subj:'all',history:[],loading:false};
+
+function openAI(){
+  document.getElementById('ai-ov').classList.add('open');
+  if(!AI_STATE.history.length)renderAIWelcome();
+}
+function closeAI(){document.getElementById('ai-ov').classList.remove('open');}
+
+function setAIMode(mode,btn){
+  document.querySelectorAll('.ai-mode').forEach(x=>x.classList.remove('on'));
+  btn.classList.add('on');AI_STATE.mode=mode;AI_STATE.history=[];renderAIWelcome();
+}
+
+function setAISj(subj,btn){
+  document.querySelectorAll('.ai-sj').forEach(x=>x.className='ai-sj');
+  btn.className='ai-sj on-'+subj;AI_STATE.subj=subj;
+}
+
+function renderAIWelcome(){
+  const msgs=document.getElementById('ai-msgs');if(!msgs)return;
+  const starters={
+    tutor:['Explain the Bohr effect','How does the Born-Haber cycle work?','What is the multiplier effect?','Explain electrode potential and EMF','Describe meiosis and how it generates variation'],
+    question:['Biology: give me a 6-mark explain question','Chemistry: give me a transition metals question','Economics: give me a 25-mark evaluate question','Chemistry: give me a calculation question'],
+    mark:['Mark my answer: [paste your answer here]','I answered a 6-mark biology question — mark it','Mark this economics paragraph'],
+    explain:['Deep explain electrode potential','Deep explain the action potential','Deep explain price discrimination','Deep explain the Born-Haber cycle'],
+    quickfire:['Quick fire me on biological molecules','Quick fire me on transition metals','Quick fire me on market failure','Quick fire me on organic mechanisms'],
+  };
+  const modeDesc={tutor:'Ask me anything — I\'ll answer like a mark scheme.',question:'I\'ll generate a real past-paper style question.',mark:'Paste your answer — I\'ll mark it like AQA/Edexcel.',explain:'Pick a concept — I\'ll explain it fully, exam-focused.',quickfire:'Rapid Q&A. I ask, you answer, I score. Let\'s go.'};
+  msgs.innerHTML=`<div class="ai-msg b"><strong>🎯 ${AI_STATE.mode.charAt(0).toUpperCase()+AI_STATE.mode.slice(1)} Mode</strong><br>${modeDesc[AI_STATE.mode]||modeDesc.tutor}<br><br><div class="ai-starters">${(starters[AI_STATE.mode]||starters.tutor).map(t=>`<button class="ai-st" onclick="useAIStarter(this.textContent)">${t}</button>`).join('')}</div></div>`;
+}
+
+function useAIStarter(text){
+  const inp=document.getElementById('ai-inp');if(inp){inp.value=text;sendAI();}
+}
+
+function aiKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAI();}}
+
+async function sendAI(){
+  if(AI_STATE.loading)return;
+  const inp=document.getElementById('ai-inp');
+  const msgs=document.getElementById('ai-msgs');
+  if(!inp||!msgs)return;
+  const text=inp.value.trim();if(!text)return;
+  inp.value='';inp.style.height='auto';
+
+  // Show user message
+  AI_STATE.history.push({role:'user',content:text});
+  const ud=document.createElement('div');ud.className='ai-msg u';ud.textContent=text;msgs.appendChild(ud);
+  msgs.scrollTop=msgs.scrollHeight;
+  AI_STATE.loading=true;
+
+  const subjCtx={all:'AQA Biology (7402), AQA Chemistry (7405), Edexcel Economics A (9EC0)',bio:'AQA Biology (7402)',chem:'AQA Chemistry (7405)',econ:'Edexcel Economics A (9EC0)'}[AI_STATE.subj]||'all subjects';
+  const systemPrompt=`${AI_SYSTEM_BASE}\n\nSubject context: ${subjCtx}\nMode: ${AI_STATE.mode}. ${AI_MODES[AI_STATE.mode]||AI_MODES.tutor}`;
+
+  // Try direct API first (works if CORS allows it — e.g. when served over https)
+  const apiKey=STATE.apiKey||'';
+  if(apiKey){
+    const ld=document.createElement('div');ld.className='ai-msg b ai-loading';ld.id='ai-load';msgs.appendChild(ld);
+    msgs.scrollTop=msgs.scrollHeight;
+    try{
+      const res=await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+        body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:systemPrompt,messages:AI_STATE.history.slice(-12)})
+      });
+      const data=await res.json();
+      document.getElementById('ai-load')?.remove();
+      if(res.ok){
+        const reply=(data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n')||'No response.';
+        AI_STATE.history.push({role:'assistant',content:reply});
+        appendAIMsg('b',formatAIReply(reply));
+        STATE.xp+=2;saveState();updateHeaderStats();
+        AI_STATE.loading=false;msgs.scrollTop=msgs.scrollHeight;return;
+      }
+    }catch(e){
+      document.getElementById('ai-load')?.remove();
+    }
+  }
+
+  // Fallback: build the full prompt and open claude.ai
+  AI_STATE.loading=false;
+  const modeLabel={tutor:'Answer as an AQA/Edexcel examiner tutor',question:'Generate a past-paper style exam question',mark:'Mark this student answer strictly',explain:'Explain this concept fully, exam-focused',quickfire:'Quick fire quiz me'}[AI_STATE.mode]||'Answer as an AQA/Edexcel examiner tutor';
+  const fullPrompt=`[${subjCtx} — ${modeLabel}]\n\n${text}`;
+  const encoded=encodeURIComponent(fullPrompt);
+
+  appendAIMsg('b',`
+    <div style="margin-bottom:8px">⚠️ <strong>Direct API blocked by Safari.</strong> Tap below to ask in claude.ai — it opens with your question pre-filled.</div>
+    <a href="https://claude.ai/new?q=${encoded}" target="_blank" style="display:block;background:linear-gradient(135deg,var(--bio),var(--ec));color:#000;font-family:var(--B);font-size:13px;font-weight:700;padding:10px 14px;border-radius:8px;text-decoration:none;text-align:center;margin-bottom:7px">🤖 Open in Claude.ai →</a>
+    <div style="font-size:11px;color:var(--sub)">Or copy your question manually:</div>
+    <div style="background:var(--s3);border:1px solid var(--bd);border-radius:7px;padding:9px;font-size:11px;margin-top:5px;color:#b0bcd8;line-height:1.6;word-break:break-word">${fullPrompt.replace(/</g,'&lt;')}</div>
+  `);
+}
+
+function showApiKeyPrompt(){
+  const msgs=document.getElementById('ai-msgs');if(!msgs)return;
+  msgs.innerHTML=`<div class="ai-msg b">
+    <strong>🔑 Anthropic API Key</strong><br><br>
+    Paste your key below. Get one free at <strong>console.anthropic.com</strong> (free $5 credits).<br><br>
+    <strong>Note:</strong> Safari blocks direct API calls from local HTML files. The key works when the app is hosted on HTTPS. Without it, questions open in claude.ai instead.<br><br>
+    <input id="key-inp" type="password" placeholder="sk-ant-..." style="width:100%;background:var(--s1);border:1.5px solid var(--bd2);color:var(--tx);font-family:var(--M);font-size:12px;padding:9px 11px;border-radius:8px;outline:none;margin-bottom:8px">
+    <div style="display:flex;gap:7px">
+      <button onclick="saveApiKey()" style="flex:1;background:linear-gradient(135deg,var(--bio),var(--ec));color:#000;font-family:var(--B);font-size:13px;font-weight:700;padding:9px;border-radius:8px;border:none;cursor:pointer">Save Key</button>
+      <button onclick="renderAIWelcome()" style="background:var(--s3);border:1.5px solid var(--bd2);color:var(--sub);font-family:var(--B);font-size:13px;font-weight:600;padding:9px 14px;border-radius:8px;cursor:pointer">Cancel</button>
+    </div>
+  </div>`;
+  setTimeout(()=>{const ki=document.getElementById('key-inp');if(ki){ki.focus();ki.addEventListener('keydown',e=>{if(e.key==='Enter')saveApiKey();});}},100);
+}
+
+function saveApiKey(){
+  const ki=document.getElementById('key-inp');if(!ki)return;
+  const key=ki.value.trim();
+  if(!key.startsWith('sk-ant-')){
+    ki.style.borderColor='var(--no)';
+    ki.placeholder='Must start with sk-ant-...';return;
+  }
+  STATE.apiKey=key;saveState();
+  const msgs=document.getElementById('ai-msgs');
+  if(msgs)msgs.innerHTML='';
+  renderAIWelcome();
+  showToast('🔑 API key saved!');
+}
+
+function appendAIMsg(type,html){
+  const msgs=document.getElementById('ai-msgs');if(!msgs)return;
+  const div=document.createElement('div');div.className='ai-msg '+type;div.innerHTML=html;
+  msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
+}
+
+function formatAIReply(text){
+  return text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g,'<em>$1</em>')
+    .replace(/`([^`]+)`/g,'<code style="font-family:var(--M);font-size:11px;background:var(--s3);padding:1px 6px;border-radius:3px;color:var(--ec)">$1</code>')
+    .replace(/^#{1,3} (.+)$/gm,'<div style="font-family:var(--H);font-weight:700;font-size:14px;margin:10px 0 4px;color:var(--tx)">$1</div>')
+    .replace(/^[•\-\*] (.+)$/gm,'<div style="padding:2px 0 2px 14px;position:relative"><span style="position:absolute;left:0;color:var(--bio)">•</span>$1</div>')
+    .replace(/✓/g,'<span style="color:var(--ok)">✓</span>')
+    .replace(/✗/g,'<span style="color:var(--no)">✗</span>')
+    .replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+}
+
+// ── NOTIFICATIONS ─────────────────────────────────────────
+// Works on iOS 16.4+ when app is saved to Home Screen via Safari
+// On iOS, notifications only fire when app is open (no background push without a server)
+// We use a smart in-app reminder system + Web Notifications API where available
+
+async function requestNotifications(){
+  const btn=document.getElementById('notif-btn');
+  const status=document.getElementById('notif-status');
+
+  if(!('Notification' in window)){
+    if(status){status.style.display='block';status.innerHTML='⚠️ <strong>To enable reminders:</strong> Save this app to your Home Screen via Safari → Share → Add to Home Screen. Then reopen from your home screen.';}
+    return;
+  }
+
+  const perm=await Notification.requestPermission();
+  if(perm==='granted'){
+    if(btn){btn.textContent='🔔 On';btn.style.borderColor='rgba(0,232,122,.4)';btn.style.color='var(--bio)';}
+    STATE.notificationsEnabled=true;saveState();
+    scheduleExamReminders();
+    if(status){status.style.display='block';status.innerHTML='✅ <strong>Reminders enabled!</strong> You\'ll get daily exam countdowns each morning when you open the app.';}
+    // Send a test notification
+    setTimeout(()=>{
+      sendNotification('📚 Revision HQ','Exam reminders are on! "+getNextExamString()+". Stay locked in. 53:39','/');
+    },500);
+  } else if(perm==='denied'){
+    if(status){status.style.display='block';status.innerHTML='❌ Notifications blocked. Go to Settings → Notifications → Revision HQ to enable.';}
+  } else {
+    if(status){status.style.display='block';status.innerHTML='ℹ️ Notification permission dismissed.';}
+  }
+}
+
+function sendNotification(title,body,url){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  try{
+    const n=new Notification(title,{body,icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%2306070f"/><text y="44" x="8" font-size="40">📚</text></svg>',badge:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%2300e87a"/><text y="24" x="4" font-size="22">📚</text></svg>',tag:'rhq-exam'});
+    n.onclick=()=>{window.focus();n.close();};
+  }catch(e){console.log('Notification error:',e);}
+}
+
+function getNextExamString(){
+  const upcoming=EXAMS_LIST.map(e=>({...e,days:daysUntil(e.date)})).filter(e=>e.days>0).sort((a,b)=>a.days-b.days);
+  if(!upcoming.length)return'All exams done!';
+  const next=upcoming[0];
+  if(next.days===1)return next.name+' is TOMORROW!';
+  if(next.days===0)return next.name+' is TODAY!';
+  return next.name+' in '+next.days+' days';
+}
+
+function scheduleExamReminders(){
+  // Check daily when app is opened — send a notification if not sent today
+  const today=new Date().toDateString();
+  if(STATE.lastNotifDate===today)return;
+  STATE.lastNotifDate=today;saveState();
+
+  const upcoming=EXAMS_LIST.map(e=>({...e,days:daysUntil(e.date)})).filter(e=>e.days>0).sort((a,b)=>a.days-b.days);
+  if(!upcoming.length)return;
+
+  const next=upcoming[0];
+  let title,body;
+
+  if(next.days===1){
+    title='⚠️ TOMORROW: '+next.name;
+    body='Last chance to review! Make sure you know your key topics. "Verily with hardship comes ease." 94:5';
+  } else if(next.days<=7){
+    title='🔴 '+next.days+' days: '+next.name;
+    body='Final stretch. Stay focused and consistent. "Man gets only what he strives for." 53:39';
+  } else if(next.days<=14){
+    title='🟠 '+next.days+' days: '+next.name;
+    body='Two weeks out. Keep drilling your weak topics. You\'ve got this.';
+  } else if(next.days<=30){
+    title='📅 '+next.days+' days: '+next.name;
+    body='One month to go. Daily sessions now make the difference.';
+  } else {
+    title='📚 Revision HQ';
+    body=next.name+' is in '+next.days+' days. Stay consistent — "Allah will not change the condition of a people until they change themselves." 13:11';
+  }
+
+  // Slight delay so it fires after app loads
+  setTimeout(()=>sendNotification(title,body,'/'),1500);
+
+  // Also send for any exam tomorrow or today
+  upcoming.filter(e=>e.days<=1).forEach(e=>{
+    if(e.days===0)setTimeout(()=>sendNotification('📢 EXAM TODAY: '+e.name,'Good luck Sami! Put your trust in Allah and do your best. بِسْمِ اللَّه','/'),(2000));
+  });
+}
+
+function updateNotifButton(){
+  const btn=document.getElementById('notif-btn');if(!btn)return;
+  if(!('Notification' in window)){btn.textContent='🔔 Reminders';return;}
+  if(Notification.permission==='granted'){
+    btn.textContent='🔔 On';
+    btn.style.borderColor='rgba(0,232,122,.4)';
+    btn.style.color='var(--bio)';
+    STATE.notificationsEnabled=true;
+  } else if(Notification.permission==='denied'){
+    btn.textContent='🔕 Blocked';
+    btn.style.color='var(--no)';
+  }
+}
+
+// ── INIT ──────────────────────────────────────────────────
+function init(){
+  loadState();
+  const today=new Date().toDateString();
+  const yesterday=new Date(Date.now()-86400000).toDateString();
+  if(STATE.lastStudy&&STATE.lastStudy!==today&&STATE.lastStudy!==yesterday){STATE.streak=0;saveState();}
+  updateHeaderStats();
+  setTimeout(()=>{const sp=document.getElementById('sp');if(sp)sp.classList.add('hide');},2200);
+  setTimeout(()=>{
+    renderHome();
+    updateNotifButton();
+    // Fire daily reminder if notifications already granted
+    if(typeof Notification!=='undefined'&&Notification.permission==='granted'){
+      scheduleExamReminders();
+    }
+    ['bio','chem','econ','exam'].forEach(s=>renderTopics(s));
+    const aiInp=document.getElementById('ai-inp');
+    if(aiInp){aiInp.addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,90)+'px';});}
+  },300);
+}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}
+else{init();}
+</script>
+
+</body>
+</html>
